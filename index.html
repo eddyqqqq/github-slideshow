@@ -315,8 +315,22 @@ $('f').addEventListener('submit',e=>{
   const dd=day?new Date(day+'T00:00').toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long'}):'oricând';
   message=`💘 Am zis DA la date!\n👤 ${name}\n📞 ${phone||'-'}\n✉️ ${email||'-'}\n📅 ${dd}\n⏰ ${time}`+(msg?`\n💬 ${msg}`:'');
   $('summary').textContent=message;
-  $('form-card').classList.add('hidden');$('done').classList.remove('hidden');
-  confetti();show(14);
+  const btn=$('send');btn.disabled=true;btn.textContent='Se trimite… 💌';
+  const payload={
+    _subject:'💘 A zis DA la date! — '+name,
+    _template:'box',_captcha:'false',
+    '🎉 Vești bune':'A zis DA! 🥰 Pregătește-te de date.',
+    '👤 Nume':name,'📞 Telefon':phone||'—','email':email||'—',
+    '📅 Ziua':dd,'⏰ Ora':time,'💬 Mesaj':msg||'—'
+  };
+  const finish=ok=>{
+    $('form-card').classList.add('hidden');$('done').classList.remove('hidden');
+    $('copyhint').textContent=ok?'Ți-am trimis detaliile pe email! 💌 Poți copia și mesajul dacă vrei 😘':'Nu am putut trimite emailul — copiază mesajul și trimite-mi-l 😘';
+    confetti();show(14);
+  };
+  fetch('https://formsubmit.co/ajax/badicaeduard17@gmail.com',{method:'POST',
+    headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+    .then(r=>r.json()).then(j=>finish(j&&(j.success===true||j.success==='true'))).catch(()=>finish(false));
 });
 $('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(message);$('copyhint').textContent='Copiat! Trimite-mi-l acum 💖';}
