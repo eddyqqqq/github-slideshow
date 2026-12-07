@@ -52,6 +52,7 @@ window.__igRun = () => {
       if (!this.keys.length) this.keys = ['group'];
       this.fill = o.fill || 0; this.over = o.over || 1; this.ay = o.ay || 0.5; this.place = o.place || null; this.rel = o.rel || null;
       this.fromEnd = !!o.fromEnd;   // a ribbon mirrored in CSS: drawn from its end, so on screen it still comes in from the left
+      this.thickFn = o.thick || null; this.k = 1; this.thk = {};   // bands made thicker than drawn (a function of the screen)
       this.SW = Math.min(...this.keys.map(k => RIB[k].w));
       this.f = {}; let span = 0;
       this.keys.forEach(k => { const s = RIB[k], f = this.SW / s.w; this.f[k] = f; span = Math.max(span, (Math.max(...s.lo.b) - Math.min(...s.up.t)) * f); });
@@ -95,12 +96,28 @@ window.__igRun = () => {
       if (!r.width || !r.height) return;
       this.W = r.width; this.H = r.height;
       if (this.rel) this.place = this.rel(this.W, this.H);
+      const k = this.thickFn ? this.thickFn() : 1;
+      if (k !== this.k) { this.k = k; this.thk = {}; }
       this.s = this.place ? this.place.w * this.W / this.SW : Math.max(this.W * this.over / this.SW, (this.H * this.fill) / this.span);
       this.vbW = this.W / this.s; this.vbH = this.H / this.s;
       request(this);
     }
-    pair(key, q0, q1, g, pl, pu) {
+    // the shape with both bands k times as thick, each grown outwards from the line where they meet, so the ribbon
+    // keeps its course and its place
+    shape(key) {
       const sp = RIB[key];
+      if (this.k === 1) return sp;
+      if (this.thk[key]) return this.thk[key];
+      const k = this.k, ux = sp.up.x, seam = sp.up.b, n = ux.length;
+      const at = x => { if (x <= ux[0]) return seam[0]; if (x >= ux[n - 1]) return seam[n - 1]; let i = 1; while (ux[i] < x) i++; return seam[i - 1] + (seam[i] - seam[i - 1]) * (x - ux[i - 1]) / (ux[i] - ux[i - 1]); };
+      const lm = sp.lo.x.map(at);
+      return (this.thk[key] = Object.assign({}, sp, {
+        up: { x: ux, t: sp.up.t.map((v, i) => seam[i] + (v - seam[i]) * k), b: seam },
+        lo: { x: sp.lo.x, t: sp.lo.t.map((v, i) => lm[i] + (v - lm[i]) * k), b: sp.lo.b.map((v, i) => lm[i] + (v - lm[i]) * k) },
+      }));
+    }
+    pair(key, q0, q1, g, pl, pu) {
+      const sp = this.shape(key);
       if (g._k !== key) { g._k = key; g.setAttribute('transform', `scale(${this.f[key].toFixed(5)})`); pl.setAttribute('fill', `url(#${this.gid}${key}l)`); pu.setAttribute('fill', `url(#${this.gid}${key}u)`); }
       const lo0 = q0 <= 0 ? 0 : clamp01(q0 * 1.08), up0 = q0 <= 0 ? 0 : clamp01(q0 * 1.12 - 0.12);
       const lo1 = clamp01(q1 * 1.08), up1 = clamp01(q1 * 1.12 - 0.12);
@@ -339,8 +356,14 @@ window.__igRun = () => {
   const SMALL_AT = 0.38;
   const smallPlace = (k, svg) => (W, H) => { const P = TILE_PLACE[k] || { w: 1.4, x: -0.2, y: 0.5 }, row = svg.closest('[data-tiles]'), RW = row ? row.clientWidth : W * 4.27, R = RW / W, wide = row && row.querySelector('.tile.wide'), RH = wide ? wide.offsetHeight : RW * 160 / 488;
     return { w: P.w * R, x: (P.x - SMALL_AT) * R, y: P.y * RH / H + 0.13 }; };
-  const tileRibs = $$('[data-rib="tile"]').map(svg => { const k = svg.dataset.shape, small = svg.closest('.tile.small');
-    return add(new Ribbons(svg, [k], { place: TILE_PLACE[k] || { w: 1.4, x: -0.2, y: 0.5 }, rel: small ? smallPlace(k, svg) : null, fromEnd: TILE_FROM_END[k] })); });
+  // phones: every tile is the width of the screen (two small tiles side by side), so the Shipping Agency wave, drawn for
+  // a tile twice as wide, comes out half as thick as the other tiles' bands; there its bands are made as thick as
+  // Interlink's and Logistics' (about 45 px at 390 px; measured: 22 px in the wide tile, 26 px in the small ones)
+  const TILE_THICK_PHONE = { agencyT: { wide: 2, small: 1.73 } };
+  const phone = matchMedia('(max-width: 760px)');
+  const tileRibs = $$('[data-rib="tile"]').map(svg => { const k = svg.dataset.shape, small = svg.closest('.tile.small'), T = TILE_THICK_PHONE[k];
+    return add(new Ribbons(svg, [k], { place: TILE_PLACE[k] || { w: 1.4, x: -0.2, y: 0.5 }, rel: small ? smallPlace(k, svg) : null, fromEnd: TILE_FROM_END[k],
+      thick: T ? () => phone.matches ? (small ? T.small : T.wide) : 1 : null })); });
   const decorRibs = $$('[data-rib="decor"]').map(svg => {
     let place = { w: 1.1, x: -0.05, y: 0.55 };
     try { place = JSON.parse(svg.dataset.place); } catch (e) {}

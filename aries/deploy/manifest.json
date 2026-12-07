@@ -1,14 +1,14 @@
 {
- "version": "1.43.2",
+ "version": "1.43.3",
  "packages": {
   "imagient-blocks": {
    "type": "plugin",
    "src": "aries/wordpress/imagient-blocks",
    "files": {
     "assets/aries.css": "411d3cd285988abe2969b87c05eeef3f6e1948af7109fb07c7941a1c06d33fd1",
-    "assets/aries.js": "cb2b320384a184ad26abba80948027b75d0aa2ff97df73be0862bee4c062a2af",
+    "assets/aries.js": "0a29d9945b2642ae67a4534551d8c8d18eaaea07a51fa8898cea00f06d92d5b1",
     "assets/aries.min.css": "81835d7d19d5f1f9f26c8801b7df2827885ad65b9b5d1fe1118a01fcfcfec0ba",
-    "assets/aries.min.js": "9eda913874e816cb666470173c5c27c2c196d451d9c62a69732d2bddae538fac",
+    "assets/aries.min.js": "23f9b60b1a3a4368a173f81da8e72e4192e7ab724029959abe053d8b0f4e4b3c",
     "assets/editor.css": "89374f3f07010a67230b737bac6e67ffac1c5c71d4fba0f0e3f62986762ae5a8",
     "assets/editor.js": "12e077494fbdcc0b8db752eba8e94d9c24a091bf997a5419b7aaa1d340f7f665",
     "assets/layout-ui.js": "15b93314880f9202f70a45bf1c65f2f68337bee75546a44587dcd31ebf475323",
@@ -21,7 +21,7 @@
     "assets/vendor/ScrollTrigger.min.js": "ad33c2df9ada8a663c2147357828f980d0b7ca731ef33eb3c6e4f327c3b2cda5",
     "assets/vendor/gsap.min.js": "28033e449a31ebcc396e5be8b13b63152bf03094288fb5867034321927bce087",
     "assets/vendor/lenis.min.js": "b2958f142f832f0d5e547cdef77e6fadfce16bea60982fc8bbf50395a2439df8",
-    "imagient-blocks.php": "1c66c2a0e5a84a91361fcf037a44eef64564d331ee9b645b3f225357698f7993",
+    "imagient-blocks.php": "13a434b32864ea1ac096c5f7b2ef107a697535d7ba3de4f3e5fefa3e28e89d89",
     "inc/animations.php": "2a1fe2e037f4a42c0029018d7f6508550af1de323a8ce449abac40ef73c25e7c",
     "inc/aries.php": "c5050510e0a43f7a657a2a4045e240f76c10554010bdc5b4b50313009e43179a",
     "inc/frames.php": "62264ffab731ec98ec0f63606ddce8fda379b722f2deb50e140eeffa98825ed8",
