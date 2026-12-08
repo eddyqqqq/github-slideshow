@@ -2,7 +2,7 @@
 ## Title: |cffff4040EnemyCDs|r
 ## Notes: Arată deasupra inamicilor ce castează și cooldown-urile folosite. /ecd
 ## Author: EnemyCDs
-## Version: 1.0.0
+## Version: 1.1.0
 ## SavedVariables: EnemyCDsDB
 
 Spells.lua
