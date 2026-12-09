@@ -1064,13 +1064,18 @@ window.__igRun = () => {
   /* ---- services: each row comes in as the home page's blocks do, with the scroll; its wave appears from left to
          right behind a soft edge, as the home page's shapes draw in, over a long stretch of the scroll; under the
          pointer it ripples ---- */
+  // on phones a row is tall (its photo, the title, the text, the mark last): timed by the row's top, the entrances
+  // would end before its lower parts are on screen, so there each part comes in as it reaches the screen
+  const svcPhone = matchMedia('(max-width: 760px)').matches;
   $$('.ig-svc__row').forEach(row => later(() => {
-    const wave = $('.ig-svc__wave', row), path = wave && $('path', wave), text = $('.ig-svc__text', row);
-    gsap.from($('.ig-svc__title', row), { y: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: row, start: 'top 94%', end: 'top 66%', scrub: 0.6 } });
-    if (text) gsap.from(text, { y: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: row, start: 'top 91%', end: 'top 62%', scrub: 0.6 } });
+    const wave = $('.ig-svc__wave', row), path = wave && $('path', wave), text = $('.ig-svc__text', row), title = $('.ig-svc__title', row), fig = $('.ig-svc__img', row);
+    const at = (el, start, end, scrub = 0.6) => ({ trigger: svcPhone ? el : row, start: 'top ' + start, end: 'top ' + end, scrub });
+    if (fig && svcPhone) gsap.from(fig, { scale: 0.94, opacity: 0, ease: 'none', scrollTrigger: at(fig, '94%', '64%') });
+    gsap.from(title, { y: 40, opacity: 0, ease: 'none', scrollTrigger: svcPhone ? at(title, '96%', '72%') : at(row, '94%', '66%') });
+    if (text) gsap.from(text, { y: 40, opacity: 0, ease: 'none', scrollTrigger: svcPhone ? at(text, '96%', '70%') : at(row, '91%', '62%') });
     if (!path) return;
     const o = { p: 0 }; waveShow(wave, 0);
-    gsap.to(o, { p: 1.18, ease: 'none', onUpdate: () => waveShow(wave, o.p), scrollTrigger: { trigger: row, start: 'top 95%', end: 'top 45%', scrub: 1 } });
+    gsap.to(o, { p: 1.18, ease: 'none', onUpdate: () => waveShow(wave, o.p), scrollTrigger: svcPhone ? at(wave, '95%', '55%', 1) : at(row, '95%', '45%', 1) });
     path._wv = { k: 1 };
     const ripple = (k, d) => gsap.to(path._wv, { k, duration: d, ease: 'elastic.out(1, 0.45)', overwrite: 'auto', onUpdate: () => path.setAttribute('d', markD(wave, path._wv.k)) });
     row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') ripple(1.6, 0.9); });

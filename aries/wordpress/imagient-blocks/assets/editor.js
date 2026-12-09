@@ -499,6 +499,11 @@
               : a.mark === 'arc' ? el('svg', { className: 'ig-svc__wave', viewBox: '0 0 238 38' }, el('path', { d: 'M0.02 36.53C71.03 39.76 102.37 31.19 145.52 0.53L237.52 18.03' }))
               : el('svg', { className: 'ig-svc__wave', viewBox: '0 0 212 26' }, el('path', { d: 'M0.2 14.47C93.3 54.73 126.45-31.67 211.2 14.47' })),
             RT({ tagName: 'p', className: 'ig-svc__text', value: it.text, onChange: v => ops.update(i, { text: v }), placeholder: 'What it covers' }),
+            // its photo (4:3, 1200 × 900): under the pointer on computers, above the title on phones
+            el('div', { className: 'ig-svc-edit__img' },
+              el(ImagePicker, { id: it.imageId, url: it.imageUrl, onSelect: m => ops.update(i, { imageId: m.id, imageUrl: m.url, alt: m.alt || it.alt || '' }), label: 'photo (4:3)' }),
+              (it.imageId || it.imageUrl) ? el(TextControl, { label: 'Photo description (alt)', value: it.alt || '', onChange: v => ops.update(i, { alt: v }) }) : null,
+              (it.imageId || it.imageUrl) ? el(Button, { variant: 'link', isDestructive: true, onClick: () => ops.update(i, { imageId: 0, imageUrl: '', alt: '' }) }, 'Remove photo') : null),
             el(ItemTools, { i, n: list.length, ops, label: 'service' }))),
           el(Button, { variant: 'secondary', className: 'ig-add', onClick: () => ops.add({ title: 'New service', text: '' }) }, '+ Add service')));
     },

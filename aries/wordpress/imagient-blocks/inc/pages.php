@@ -16,12 +16,12 @@ function imagient_pages_defaults() {
 		'sea'      => $img . 'header-shipping-agency.webp',
 		'port'     => $img . 'shipping-agency-port.webp',
 		'services' => array(
-			array( 'title' => 'Agricultural Commodities Agency', 'text' => 'We handle ships which load or discharge 25% of all agricultural products exported and imported via Romanian ports, including grain, oil seeds, meals, edible oils and sugar.' ),
-			array( 'title' => 'Tanker Agency', 'text' => 'Our tanker agency operations cover 20% of tanker traffic in Romanian ports, including crude oil, petroleum products and liquid chemicals, on behalf of Romania’s largest petroleum company and other major traders.' ),
-			array( 'title' => 'Fertilizers Agency', 'text' => 'More than 50% of fertilizer traffic through Romanian ports is handled by our agency, including imports, exports and transit cargoes, on behalf of Romania’s largest fertilizer producer and major local and international traders.' ),
-			array( 'title' => 'Agency for Steel Products and General Cargo', 'text' => 'Our expertise covers tramp and break-bulk liner vessels, with parceling services between the Black Sea and North/Central America, Middle East, Indian Subcontinent and Far East, plus cargo supervision, port captain and customs services.' ),
-			array( 'title' => 'Agency for Passenger and Naval Vessels', 'text' => 'For passenger, naval and auxiliary vessels, we draw on intra-group expertise and resources in ship agency, bunkering, logistics, procurement, storage, chandling, supply and transport to meet the requirements of shipowners and operators.' ),
-			array( 'title' => 'River Ships Agency', 'text' => 'We provide agency services for river vessels, barges and pushers in all Romanian ports, including channel transit formalities, pilotage and towage coordination, customs transit procedures and brokerage for cargo transported via inland waterways.' ),
+			array( 'title' => 'Agricultural Commodities Agency', 'text' => 'We handle ships which load or discharge 25% of all agricultural products exported and imported via Romanian ports, including grain, oil seeds, meals, edible oils and sugar.', 'imageUrl' => $img . 'svc-agency-agricultural.webp', 'alt' => 'Grain being loaded into a bulk carrier at a port terminal' ),
+			array( 'title' => 'Tanker Agency', 'text' => 'Our tanker agency operations cover 20% of tanker traffic in Romanian ports, including crude oil, petroleum products and liquid chemicals, on behalf of Romania’s largest petroleum company and other major traders.', 'imageUrl' => $img . 'svc-agency-tanker.webp', 'alt' => 'A tanker at sea under a sunset sky' ),
+			array( 'title' => 'Fertilizers Agency', 'text' => 'More than 50% of fertilizer traffic through Romanian ports is handled by our agency, including imports, exports and transit cargoes, on behalf of Romania’s largest fertilizer producer and major local and international traders.', 'imageUrl' => $img . 'svc-agency-fertilizers.webp', 'alt' => 'A ship\'s hold being loaded with bulk cargo at a port terminal' ),
+			array( 'title' => 'Agency for Steel Products and General Cargo', 'text' => 'Our expertise covers tramp and break-bulk liner vessels, with parceling services between the Black Sea and North/Central America, Middle East, Indian Subcontinent and Far East, plus cargo supervision, port captain and customs services.', 'imageUrl' => $img . 'svc-agency-steel.webp', 'alt' => 'Steel beams and plates stowed in a ship\'s hold' ),
+			array( 'title' => 'Agency for Passenger and Naval Vessels', 'text' => 'For passenger, naval and auxiliary vessels, we draw on intra-group expertise and resources in ship agency, bunkering, logistics, procurement, storage, chandling, supply and transport to meet the requirements of shipowners and operators.', 'imageUrl' => $img . 'svc-agency-passengers.webp', 'alt' => 'The vehicle deck of a passenger ferry' ),
+			array( 'title' => 'River Ships Agency', 'text' => 'We provide agency services for river vessels, barges and pushers in all Romanian ports, including channel transit formalities, pilotage and towage coordination, customs transit procedures and brokerage for cargo transported via inland waterways.', 'imageUrl' => $img . 'svc-agency-river.webp', 'alt' => 'A barge sailing on the Danube' ),
 		),
 		'menu'     => array(
 			array( 'label' => 'Home', 'url' => '/' ),
@@ -99,7 +99,7 @@ function imagient_register_page_blocks() {
 
 	register_block_type( 'imagient/services', array_merge( $common, array(
 		'title'           => 'Services list',
-		'description'     => 'A list of services, each a title and a short text with the company\'s mark between them (the wave, the zigzag, the peak, the arc); each row rises with the scroll, its mark draws in from the left.',
+		'description'     => 'A list of services, each a title and a short text with the company\'s mark between them (the wave, the zigzag, the peak, the arc) and, if given, a photo (4:3) that opens in the mark\'s place under the pointer (above the title on phones); each row rises with the scroll, its mark draws in from the left.',
 		'supports'        => array( 'anchor' => true, 'className' => true, 'html' => false ),
 		'attributes'      => array(
 			'items'   => array( 'type' => 'array', 'default' => $d['services'] ),
@@ -228,7 +228,11 @@ function imagient_render_services( $a ) {
 	$items = array_values( array_filter( (array) $a['items'], 'is_array' ) );
 	$out   = '';
 	foreach ( $items as $it ) {
-		$out .= '<div class="ig-svc__row"><h3 class="ig-svc__title">' . imagient_text( $it['title'] ?? '' ) . '</h3>' . imagient_wave_svg( 'ig-svc__wave', (string) $a['mark'] ) . '<p class="ig-svc__text">' . imagient_text( $it['text'] ?? '' ) . '</p></div>';
+		// a service may have a photo (4:3): on computers it opens in the mark's place under the pointer, on tablets it
+		// stands beside the texts, on phones above them
+		$photo = imagient_photo( (int) ( $it['imageId'] ?? 0 ), (string) ( $it['imageUrl'] ?? '' ), (string) ( $it['alt'] ?? '' ), array( 'sizes' => '(max-width: 760px) calc(100vw - 40px), (max-width: 1024px) 38vw, 22vw', 'loading' => 'lazy', 'decoding' => 'async' ) );
+		$fig   = $photo ? '<figure class="ig-svc__img">' . $photo . '</figure>' : '';
+		$out  .= '<div class="ig-svc__row' . ( $fig ? ' has-img' : '' ) . '"><h3 class="ig-svc__title">' . imagient_text( $it['title'] ?? '' ) . '</h3>' . imagient_wave_svg( 'ig-svc__wave', (string) $a['mark'] ) . '<p class="ig-svc__text">' . imagient_text( $it['text'] ?? '' ) . '</p>' . $fig . '</div>';
 	}
 	return sprintf( '<div %s>%s</div>', imagient_wrapper( null, 'ig-svc is-design', '--accent:' . imagient_color( $a['color'] ) . ';' ), $out );
 }

@@ -636,6 +636,45 @@ html.menu-open:not(.lenis), html.menu-open:not(.lenis) body { overflow: hidden; 
   .is-design .ig-svc__wave[data-mark="peak"] { width: 180px; }
   .is-design .ig-svc__wave[data-mark="arc"] { width: 166px; }
 }
+/* the services' photos (4:3). Computers with a mouse: the row as above, the photo opens in the mark's place under
+   the pointer. Wide touch screens: the photo in the right-hand column. Tablets: the photo beside the title, the mark
+   and the text. Phones: the photo, the title, the text, the mark last (every row, with a photo or not) */
+.ig-svc__img { margin: 0; overflow: hidden; border-radius: 6px; aspect-ratio: 4 / 3; background: #dfe6ea; }
+.ig-svc__img picture, .ig-svc__img img { display: block; width: 100%; height: 100%; }
+.ig-svc__img img { object-fit: cover; }
+.is-design .ig-svc__row > .ig-svc__title { grid-area: title; }
+.is-design .ig-svc__row > .ig-svc__wave { grid-area: wave; }
+.is-design .ig-svc__row > .ig-svc__text { grid-area: text; }
+.is-design .ig-svc__row > .ig-svc__img { grid-area: img; }
+@media (min-width: 1025px) { .is-design .ig-svc__row { grid-template-areas: "title wave text ."; } }
+@media (min-width: 1025px) and (hover: hover) {
+  .is-design .ig-svc__row.has-img { position: relative; }
+  .is-design .ig-svc__row > .ig-svc__img { position: absolute; grid-area: wave; z-index: 2; left: 50%; top: 50%; width: min(calc(250 * var(--pu)), 92%);
+    transform: translate(-50%, -50%); clip-path: inset(50% 0 50% 0 round 6px); opacity: 0; pointer-events: none;
+    transition: clip-path .7s cubic-bezier(.22, .61, .36, 1), opacity .45s ease; }
+  .is-design .ig-svc__row.has-img > .ig-svc__wave { transition: opacity .35s ease; }
+  .is-design .ig-svc__row.has-img:hover > .ig-svc__img { clip-path: inset(0 0 0 0 round 6px); opacity: 1; }
+  .is-design .ig-svc__row.has-img:hover > .ig-svc__wave { opacity: 0; }
+}
+@media (min-width: 1025px) and (hover: none) {
+  .is-design .ig-svc__row.has-img { grid-template-columns: minmax(0, 335fr) minmax(0, 250fr) minmax(0, 430fr) minmax(0, 289fr); grid-template-areas: "title wave text img"; }
+  .is-design .ig-svc__row > .ig-svc__img { justify-self: end; width: calc(264 * var(--pu)); }
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .is-design .ig-svc__row { grid-template-areas: "title wave text"; }
+  .is-design .ig-svc__row.has-img { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas: "img ." "img title" "img wave" "img text" "img ."; column-gap: 36px; row-gap: 14px; align-items: start; }
+  .is-design .ig-svc__row.has-img > .ig-svc__wave { justify-self: start; width: 150px; }
+  .is-design .ig-svc__row.has-img > .ig-svc__wave[data-mark="zigzag"] { width: 178px; }
+  .is-design .ig-svc__row.has-img > .ig-svc__wave[data-mark="peak"] { width: 180px; }
+  .is-design .ig-svc__row.has-img > .ig-svc__wave[data-mark="arc"] { width: 166px; }
+  .is-design .ig-svc__row > .ig-svc__img { align-self: center; }
+}
+@media (max-width: 760px) {
+  .is-design .ig-svc__row { grid-template-areas: "title" "text" "wave"; }
+  .is-design .ig-svc__row.has-img { grid-template-areas: "img" "title" "text" "wave"; }
+  .is-design .ig-svc__row > .ig-svc__img { margin-bottom: 6px; }
+}
 
 
 
