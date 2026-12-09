@@ -9,7 +9,7 @@
  * Block Types: core/post-content
  */
 ?>
-<!-- wp:imagient/page-hero {"title":"Contact","frame":"group","color":"group","imageUrl":"<?php echo esc_url( get_theme_file_uri( 'assets/images/interlink-wagons.webp' ) ); ?>","focusX":50,"focusY":50,"scene":"1","anchor":"contact-details"} -->
+<!-- wp:imagient/page-hero {"title":"Contact","frame":"group","color":"group","imageUrl":"<?php echo esc_url( get_theme_file_uri( 'assets/images/header-contact.webp' ) ); ?>","focusX":50,"focusY":50,"scene":"1","anchor":"contact-details"} -->
 <!-- wp:group {"className":"ig-contact-lines","layout":{"type":"default"}} -->
 <div class="wp-block-group ig-contact-lines"><!-- wp:paragraph -->
 <p><a href="tel:+40241550871">+ 40 241 550 871</a></p>
