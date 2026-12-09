@@ -9,7 +9,7 @@
  * Block Types: core/post-content
  */
 ?>
-<!-- wp:imagient/page-hero {"title":"Aries Group","frame":"group","color":"group","imageUrl":"<?php echo esc_url( get_theme_file_uri( 'assets/images/logistics-port.webp' ) ); ?>","focusX":50,"focusY":50,"scene":"1","anchor":"about"} -->
+<!-- wp:imagient/page-hero {"title":"Aries Group","frame":"group","color":"group","imageUrl":"<?php echo esc_url( get_theme_file_uri( 'assets/images/header-about.webp' ) ); ?>","focusX":50,"focusY":50,"scene":"1","anchor":"about"} -->
 <!-- wp:heading {"className":"ig-page-statement"} -->
 <h2 class="wp-block-heading ig-page-statement">Integrated maritime and logistics solutions covering the entire transport chain.</h2>
 <!-- /wp:heading -->
