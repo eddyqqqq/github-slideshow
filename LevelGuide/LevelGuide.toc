@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: |cff40ff40LevelGuide|r
+## Notes: Unde să faci level, ce dungeon-uri, locuri de AoE pentru Mage, XP/oră. /lg
+## Author: LevelGuide
+## Version: 1.0.0
+## SavedVariables: LevelGuideDB
+
+Data.lua
+Core.lua
