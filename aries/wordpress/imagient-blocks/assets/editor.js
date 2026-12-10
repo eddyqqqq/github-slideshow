@@ -431,7 +431,7 @@
             el(ImagePicker, { id: a.imageId, url: a.imageUrl, onSelect: m => setAttributes({ imageId: m.id, imageUrl: m.url }), label: 'photo' }),
             el(RangeControl, { label: 'Focus, left to right (%)', value: a.focusX, min: 0, max: 100, onChange: v => setAttributes({ focusX: v }) }),
             el(RangeControl, { label: 'Focus, top to bottom (%)', value: a.focusY, min: 0, max: 100, onChange: v => setAttributes({ focusY: v }) }),
-            el(RangeControl, { label: 'Zoom (%)', value: a.zoom, min: 100, max: 250, onChange: v => setAttributes({ zoom: v }) }),
+            el(RangeControl, { label: 'Zoom (%)', value: a.zoom, min: 86, max: 250, onChange: v => setAttributes({ zoom: v }) }),
             el('p', { className: 'ig-help' }, 'Upload the photo large (3000 px wide or more); the browser picks the size each screen needs.')),
           el(PanelBody, { title: 'Frame and colour', initialOpen: false },
             frameOpts.length > 1 ? el(SelectControl, { label: 'Frame', value: a.frame, options: frameOpts, onChange: v => setAttributes({ frame: v }) }) : null,

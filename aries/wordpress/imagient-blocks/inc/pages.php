@@ -138,7 +138,8 @@ function imagient_render_page_hero( $a, $content = '' ) {
 		// the frame's geometry measured by the build, for the scene's script (no browser measures the path itself)
 		'data-geo'   => $scene && ! empty( $f['geo'] ) ? wp_json_encode( $f['geo'] ) : '',
 		'data-focus' => max( 0, min( 100, floatval( $a['focusX'] ) ) ) . ' ' . max( 0, min( 100, floatval( $a['focusY'] ) ) ),
-		'data-zoom'  => max( 100, min( 250, floatval( $a['zoom'] ) ) ) / 100,
+		// 100 = the photo with its room to drift; down to 86 it shows the photo's whole width in the window (no drift room)
+		'data-zoom'  => max( 86, min( 250, floatval( $a['zoom'] ) ) ) / 100,
 	);
 	ob_start();
 	?>
