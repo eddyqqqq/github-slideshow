@@ -5,9 +5,9 @@
    "type": "plugin",
    "src": "aries/wordpress/imagient-blocks",
    "files": {
-    "assets/aries.css": "5179d0c62059d05c4337fd7aa351f36d250d1fdf12204fce286a9118bfb79f44",
+    "assets/aries.css": "3d40e13eaebfb46ca68bc94bffc37efb7084e2144c856eddae8ef87e14cb9110",
     "assets/aries.js": "b05fa36ad7ec3ee82b8149bca9759cca52d17bd844d1a7ab3e881002017ae90b",
-    "assets/aries.min.css": "6a45039d7773201a937857ed435487d654583943796487f165c6361ddf5b6bee",
+    "assets/aries.min.css": "ef519ab81ca08043fbe433ed08eaf7be31118aff23e412766c47c402109bcd0d",
     "assets/aries.min.js": "6ee46f61627b5122ca87a12af3c805dfbd45b72c3969d144295f042ab6623077",
     "assets/editor.css": "441df195fe687fbb138be58935738361c132455d3550c328f9a49bc0dbd58a0c",
     "assets/editor.js": "958468f548f7c3c85783021eb688dfe3087f224379b84ad7f0cca6b7208565e7",
