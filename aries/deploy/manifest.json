@@ -1,5 +1,5 @@
 {
- "version": "1.44.4",
+ "version": "1.44.5",
  "packages": {
   "imagient-blocks": {
    "type": "plugin",
@@ -21,7 +21,7 @@
     "assets/vendor/ScrollTrigger.min.js": "ad33c2df9ada8a663c2147357828f980d0b7ca731ef33eb3c6e4f327c3b2cda5",
     "assets/vendor/gsap.min.js": "28033e449a31ebcc396e5be8b13b63152bf03094288fb5867034321927bce087",
     "assets/vendor/lenis.min.js": "b2958f142f832f0d5e547cdef77e6fadfce16bea60982fc8bbf50395a2439df8",
-    "imagient-blocks.php": "fbeff6ed765358c12200640afd09fe1233526b64ce3eb65a27617bc2bb99f554",
+    "imagient-blocks.php": "e91200176d648b76bddaf746c38b9e0375123d47c0dca368c1de8063ced5ce64",
     "inc/animations.php": "2a1fe2e037f4a42c0029018d7f6508550af1de323a8ce449abac40ef73c25e7c",
     "inc/aries.php": "fb29c9823b5efdacb99b007c4987b39bdc256deaa781cfba60ef2bfa735417be",
     "inc/frames.php": "62264ffab731ec98ec0f63606ddce8fda379b722f2deb50e140eeffa98825ed8",
