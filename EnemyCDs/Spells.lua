@@ -181,3 +181,23 @@ ECD.RESETS = {
 
 -- spell-uri care, daca rateaza CAST_SUCCESS, apar ca aura aplicata (ex. Ice Block, Divine Shield)
 ECD.AURA_TRIGGERS = true
+
+-- Durate (secunde, PvE) pentru debuff-urile puse de tine/grup pe inamici, folosite cand inamicul nu e target/mouseover.
+-- Cand e target, focus sau mouseover, durata exacta se citeste direct din joc.
+ECD.DEBUFF_DUR = {
+  -- control (stun / fear / incapacitare / silence)
+  [853] = 6, [408] = 6, [1833] = 4, [1776] = 4, [6770] = 60, [2094] = 10, [118] = 50,
+  [122] = 8, [44572] = 5, [31661] = 5, [8122] = 8, [5782] = 20, [5484] = 8, [6789] = 3,
+  [30283] = 3, [5246] = 8, [7922] = 1.5, [20253] = 3, [12809] = 5, [46968] = 4, [5211] = 4,
+  [33786] = 6, [2637] = 40, [20066] = 60, [19503] = 4, [19386] = 30, [15487] = 5,
+  [47476] = 5, [49203] = 10, [20549] = 2,
+  -- incetiniri
+  [116] = 9, [120] = 8, [1715] = 15, [45524] = 8, [8056] = 8,
+  -- DoT-uri si debuff-uri uzuale
+  [980] = 24, [172] = 18, [348] = 15, [589] = 18, [1978] = 15, [772] = 15, [44457] = 12,
+  [133] = 8, [11366] = 12, [12294] = 10, [7386] = 30, [6343] = 30, [1160] = 30, [770] = 300, [1130] = 300,
+}
+
+-- Debuff-urile de control: au chenar rosu si apar primele
+ECD.CC = { 853, 408, 1833, 1776, 6770, 2094, 118, 122, 44572, 31661, 8122, 5782, 5484, 6789, 30283, 5246,
+  7922, 20253, 12809, 46968, 5211, 33786, 2637, 20066, 19503, 19386, 15487, 47476, 49203, 20549 }

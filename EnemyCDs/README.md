@@ -2,6 +2,8 @@
 
 Deasupra nameplate-ului fiecărui inamic (jucători și mobi):
 - **bară de cast**: ce vrajă castează acum, cu iconiță și timp rămas;
+- **debuff-uri puse de tine sau de grup** (stun, Polymorph, Frost Nova, fear, DoT-uri), cu timpul rămas.
+  Cele de control (stun/fear/polymorph) au chenar roșu și apar primele;
 - **iconițe de cooldown**: abilitățile importante folosite (Ice Block, Blind, Kick, trinket PvP etc.)
   și cât mai durează până le poate folosi din nou. Cele care se termină primele sunt în stânga.
 
@@ -20,7 +22,15 @@ Deasupra nameplate-ului fiecărui inamic (jucători și mobi):
 Copiază folderul `EnemyCDs` în `World of Warcraft\Interface\AddOns\` (clientul Warmane 3.3.5a) și repornește jocul.
 Nameplate-urile pentru inamici se pornesc automat (altfel tasta implicită e V).
 
+Același afișaj apare și **deasupra cadrului țintei (target frame)**, deci îl vezi chiar dacă nameplate-urile sunt oprite.
+
+## Dacă nu apare nimic
+Scrie `/ecd debug`. Îți arată câte nameplate-uri vede addon-ul, câte evenimente de luptă a primit și ultima eroare.
+Trimite-mi textul dacă ceva e zero sau apare o eroare.
+
 ## Comenzi
+- `/ecd debug`: diagnostic
+- `/ecd debuffs` / `/ecd target`: pornește/oprește debuff-urile / afișajul de la target
 - `/ecd test`: exemplu pe nameplate-urile vizibile (stai lângă câțiva mobi)
 - `/ecd clear`: șterge tot
 - `/ecd size 28`: mărimea iconițelor

@@ -1,8 +1,8 @@
 ## Interface: 30300
 ## Title: |cffff4040EnemyCDs|r
-## Notes: Arată deasupra inamicilor ce castează și cooldown-urile folosite. /ecd
+## Notes: Deasupra inamicilor: cast-uri, stun-uri/debuff-uri puse de tine și cooldown-urile lor. /ecd
 ## Author: EnemyCDs
-## Version: 1.1.0
+## Version: 1.2.0
 ## SavedVariables: EnemyCDsDB
 
 Spells.lua
