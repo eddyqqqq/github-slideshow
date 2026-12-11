@@ -618,7 +618,9 @@ html.menu-open:not(.lenis), html.menu-open:not(.lenis) body { overflow: hidden; 
   .ig-page-facility > .ig-container:has(> .ig-page-facility__img) { display: grid; grid-template-columns: minmax(0, 1fr) calc(560 * var(--pu)); column-gap: calc(80 * var(--pu)); align-items: start; }
   .ig-page-facility > .ig-container:has(> .ig-page-facility__img) > * { grid-column: 1; }
   .ig-page-facility > .ig-container:has(> .ig-page-facility__img) > .ig-page-statement { margin-bottom: 0; }
-  .ig-page-facility > .ig-container > .ig-page-facility__img { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; margin: 0; }
+  /* (the photo adds no height of its own: it fills whatever the statement and the texts take) */
+  .ig-page-facility > .ig-container > .ig-page-facility__img { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; margin: 0; position: relative; min-height: calc(420 * var(--pu)); }
+  .ig-page-facility__img :is(picture, img) { position: absolute; inset: 0; }
   .ig-page-facility__img img { aspect-ratio: auto; }
   .ig-page-facility > .ig-container > .ig-page-list { grid-column: 1 / -1; }
 }
