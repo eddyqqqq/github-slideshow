@@ -68,6 +68,10 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
+<!-- wp:image {"sizeSlug":"full","className":"ig-page-facility__img"} -->
+<figure class="wp-block-image size-full ig-page-facility__img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/interlink-facility.webp' ) ); ?>" alt="A container stood upright in the bulk grain stuffing station, ready to be filled"/></figure>
+<!-- /wp:image -->
+
 <!-- wp:list {"className":"ig-page-list"} -->
 <ul class="wp-block-list ig-page-list"><!-- wp:list-item -->
 <li>Cargo Handling &amp; Stuffing</li>

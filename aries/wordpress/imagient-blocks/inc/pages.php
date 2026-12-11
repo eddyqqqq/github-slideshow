@@ -45,6 +45,19 @@ function imagient_photo( $id, $url, $alt, $attrs ) {
 	return $url ? imagient_picture( $url, array_merge( array( 'alt' => $alt ), $attrs ) ) : '';
 }
 
+/** The facility photo (Interlink): the image block's theme photo served as AVIF in sizes, like the other photos. */
+add_filter( 'render_block', function ( $html, $block ) {
+	if ( 'core/image' !== ( $block['blockName'] ?? '' ) || false === strpos( (string) ( $block['attrs']['className'] ?? '' ), 'ig-page-facility__img' ) ) {
+		return $html;
+	}
+	if ( ! preg_match( '/<img\b[^>]*\ssrc="([^"]+)"[^>]*>/', $html, $m ) ) {
+		return $html;
+	}
+	$alt = preg_match( '/\salt="([^"]*)"/', $m[0], $a ) ? html_entity_decode( $a[1], ENT_QUOTES ) : '';
+	$pic = imagient_picture( html_entity_decode( $m[1], ENT_QUOTES ), array( 'alt' => $alt, 'sizes' => '(min-width: 1025px) 40vw, 100vw', 'loading' => 'lazy', 'decoding' => 'async' ) );
+	return $pic ? str_replace( $m[0], $pic, $html ) : $html;
+}, 10, 2 );
+
 function imagient_register_page_blocks() {
 	$d      = imagient_pages_defaults();
 	$common = array(

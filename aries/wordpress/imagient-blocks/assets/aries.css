@@ -609,6 +609,20 @@ html.menu-open:not(.lenis), html.menu-open:not(.lenis) body { overflow: hidden; 
   .ig-page-facility .ig-page-notes { margin-top: 40px; gap: 18px; }
   .ig-page-list { margin-top: 64px; gap: 26px; }
 }
+/* the facility's photo (Interlink): on computers to the right of the statement and its texts, from the statement's top
+   to the texts' end; on tablets and phones under the texts, before the list */
+.ig-page-facility__img { margin: calc(72 * var(--pu)) 0 0; border-radius: 6px; overflow: hidden; }
+.ig-page-facility__img :is(picture, img) { display: block; width: 100%; height: 100%; }
+.ig-page-facility__img img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 45% 50%; }
+@media (min-width: 1025px) {
+  .ig-page-facility > .ig-container:has(> .ig-page-facility__img) { display: grid; grid-template-columns: minmax(0, 1fr) calc(560 * var(--pu)); column-gap: calc(80 * var(--pu)); align-items: start; }
+  .ig-page-facility > .ig-container:has(> .ig-page-facility__img) > * { grid-column: 1; }
+  .ig-page-facility > .ig-container:has(> .ig-page-facility__img) > .ig-page-statement { margin-bottom: 0; }
+  .ig-page-facility > .ig-container > .ig-page-facility__img { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; margin: 0; }
+  .ig-page-facility__img img { aspect-ratio: auto; }
+  .ig-page-facility > .ig-container > .ig-page-list { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) and (orientation: portrait) { .ig-page-facility__img { margin-top: 40px; } }
 
 /* services list: four layouts */
 .ig-svc { --accent: var(--agency); margin: 0; padding: 0; list-style: none; }
