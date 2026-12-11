@@ -1060,6 +1060,12 @@ window.__igRun = () => {
   /* ---- the facility (Interlink): its list of services and its texts come in as the services' titles and texts do ---- */
   $$('.ig-page-list > li').forEach(li => later(() => gsap.from(li, { y: 32, opacity: 0, ease: 'none', scrollTrigger: { trigger: li, start: 'top 94%', end: 'top 68%', scrub: 0.6 } })));
   $$('.ig-page-facility .ig-page-notes > *').forEach(p => later(() => gsap.from(p, { y: 32, opacity: 0, ease: 'none', scrollTrigger: { trigger: p, start: 'top 94%', end: 'top 66%', scrub: 0.6 } })));
+  // its photo opens from the bottom up with the scroll while the picture inside settles from a little closer
+  $$('.ig-page-facility__img').forEach(f => later(() => {
+    const im = $('img', f), st = { trigger: f, start: 'top 92%', end: 'top 48%', scrub: 0.6 };
+    gsap.fromTo(f, { clipPath: 'inset(100% 0% 0% 0% round 6px)' }, { clipPath: 'inset(0% 0% 0% 0% round 6px)', ease: 'none', scrollTrigger: st });
+    if (im) gsap.fromTo(im, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { ...st, end: 'top 30%' } });
+  }));
 
   /* ---- services: each row comes in as the home page's blocks do, with the scroll; its wave appears from left to
          right behind a soft edge, as the home page's shapes draw in, over a long stretch of the scroll; under the
