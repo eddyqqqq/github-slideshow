@@ -1,0 +1,189 @@
+<!-- wp:imagient/page-hero {"scene":"1","anchor":"about"} -->
+<!-- wp:heading {"className":"ig-page-statement"} -->
+<h2 class="wp-block-heading ig-page-statement">Maritime and river agency providing comprehensive agency services in all Romanian Black Sea and Danube ports.</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-aries-link"} -->
+<div class="wp-block-button is-style-aries-link"><a class="wp-block-button__link wp-element-button" href="/contact/">Contact us</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+<!-- /wp:imagient/page-hero -->
+
+<!-- wp:imagient/section {"background":"agency","tone":"dark","spacing":{"d":{"pt":"8","pb":"8"},"t":[],"m":[]},"className":"ig-page-figures"} -->
+<!-- wp:imagient/ribbon {"shape":"agency","size":108,"x":-4,"y":40,"pan":true} /-->
+
+<!-- wp:heading {"igAnim":"split","className":"ig-page-statement"} -->
+<h2 class="wp-block-heading ig-page-statement">Handling over 600 maritime port calls and over 800 inland waterway port calls annually.</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"igAnim":"fade-up","className":"ig-page-notes","layout":{"type":"default"}} -->
+<div class="wp-block-group ig-page-notes"><!-- wp:paragraph -->
+<p>Our maritime division specializes in handling a wide variety of vessel types and cargoes, including agricultural commodities, fertilizers, petroleum/liquid products, steel products, project cargo, Ro-Ro vessels, cruise ships and military vessels.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Beyond traditional ship agency services, we provide cargo operation supervision, port captain services, customs formalities and operational consultancy, ensuring the highest standards of efficiency and compliance.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Our river division offers dedicated agency services for river vessels, barges and pushers operating throughout the Romanian Danube sector.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Services include channel transit formalities, pilotage and towage coordination, customs transit procedures and brokerage for cargo transported via inland waterways.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+<!-- /wp:imagient/section -->
+
+<!-- wp:html -->
+<style id="tsv-css">
+/* DRAFT test page only: every rule is scoped to .tsv-* and lives in this page */
+.tsv-intro { padding-top: max(150px, calc(200 * var(--pu))); padding-bottom: calc(40 * var(--pu)); }
+@media (max-width: 760px) { .tsv-intro { padding-top: 250px; } }   /* clear of the logo on phones */
+.tsv-intro h1 { margin: 0 0 14px; font-size: var(--h-l); line-height: 1.12; letter-spacing: -0.02em; color: var(--ink); }
+.tsv-intro p { margin: 0; max-width: 60em; font-size: var(--body); line-height: 1.3; color: var(--text); }
+.tsv-label { padding-top: calc(110 * var(--pu)); }
+.tsv-label .ig-container { border-top: 1px solid currentColor; padding-top: 18px; color: var(--ink); }
+.tsv-label b { display: inline-block; margin-bottom: 8px; padding: 6px 12px; border-radius: 4px; background: var(--ink); color: #fff; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.tsv-label h2 { margin: 6px 0 6px; font-size: clamp(22px, 1.8vw, 34px); line-height: 1.15; }
+.tsv-label p { margin: 0; max-width: 56em; font-size: 16px; line-height: 1.4; color: var(--text); }
+.tsv-img { margin: 0; overflow: hidden; border-radius: 6px; aspect-ratio: 4 / 3; background: #dfe6ea; }
+.tsv-img picture, .tsv-img img { display: block; width: 100%; height: 100%; }
+.tsv-img img { object-fit: cover; }
+.tsv .ig-svc__row > .ig-svc__title { grid-area: title; }
+.tsv .ig-svc__row > .ig-svc__wave { grid-area: wave; }
+.tsv .ig-svc__row > .ig-svc__text { grid-area: text; }
+.tsv .ig-svc__row > .tsv-img { grid-area: img; }
+
+/* 1 · the empty right column takes the image */
+@media (min-width: 1025px) {
+  .tsv-v1 .ig-svc__row { grid-template-columns: minmax(0, 335fr) minmax(0, 250fr) minmax(0, 430fr) minmax(0, 289fr); grid-template-areas: "title wave text img"; }
+  .tsv-v1 .tsv-img { justify-self: end; width: calc(264 * var(--pu)); }
+}
+/* tablets (1, 3 and the touch fallback of 4): the image on the left, the title, the wave and the text stacked beside it */
+@media (min-width: 761px) and (max-width: 1024px) {
+  :is(.tsv-v1, .tsv-v3, .tsv-v4, .tsv-v6) .ig-svc__row { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas: "img ." "img title" "img wave" "img text" "img ."; column-gap: 36px; row-gap: 14px; align-items: start; }
+  .tsv-v3 .ig-svc__row { grid-template-columns: minmax(0, 28fr) minmax(0, 72fr); }
+  :is(.tsv-v1, .tsv-v3, .tsv-v4, .tsv-v6) .ig-svc__wave { justify-self: start; width: 150px; }
+  :is(.tsv-v1, .tsv-v3, .tsv-v4, .tsv-v6) .tsv-img { align-self: center; }
+}
+
+/* 2 · alternating editorial rows */
+.tsv-v2.ig-svc.is-design { gap: calc(120 * var(--pu)); }
+@media (min-width: 761px) {
+  .tsv-v2 .ig-svc__row { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas: "img ." "img title" "img wave" "img text" "img ."; column-gap: calc(110 * var(--pu)); row-gap: clamp(14px, calc(26 * var(--pu)), 34px); align-items: start; }
+  .tsv-v2 .ig-svc__row:nth-child(even) { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); grid-template-areas: ". img" "title img" "wave img" "text img" ". img"; }
+  .tsv-v2 .ig-svc__wave { justify-self: start; }
+  .tsv-v2 .ig-svc__text { max-width: 28em; }
+  .tsv-v2 .tsv-img { align-self: center; }
+}
+
+/* 3 · a thumbnail before the title */
+@media (min-width: 1025px) {
+  .tsv-v3 .ig-svc__row { grid-template-columns: minmax(0, 240fr) minmax(0, 335fr) minmax(0, 250fr) minmax(0, 479fr); grid-template-areas: "img title wave text"; }
+  .tsv-v3 .tsv-img { width: calc(212 * var(--pu)); }
+}
+@media (max-width: 760px) {
+  .tsv-v3 .ig-svc__row { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); grid-template-areas: "img title" "wave wave" "text text"; column-gap: 16px; align-items: center; }
+}
+
+/* 4 · as now; the image opens in the wave's place under the mouse */
+@media (min-width: 1025px) and (hover: hover) {
+  .tsv-v4 .ig-svc__row { position: relative; grid-template-areas: "title wave text ."; }
+  .tsv-v4 .ig-svc__row > .tsv-img { position: absolute; grid-area: wave; z-index: 2; left: 50%; top: 50%; width: min(calc(250 * var(--pu)), 92%);
+    transform: translate(-50%, -50%); clip-path: inset(50% 0 50% 0 round 6px); opacity: 0; pointer-events: none;
+    transition: clip-path .7s cubic-bezier(.22, .61, .36, 1), opacity .45s ease; }
+  .tsv-v4 .ig-svc__wave { transition: opacity .35s ease; }
+  .tsv-v4 .ig-svc__row:hover .tsv-img { clip-path: inset(0 0 0 0 round 6px); opacity: 1; }
+  .tsv-v4 .ig-svc__row:hover .ig-svc__wave { opacity: 0; }
+}
+@media (min-width: 1025px) and (hover: none) {
+  :is(.tsv-v4, .tsv-v6) .ig-svc__row { grid-template-columns: minmax(0, 335fr) minmax(0, 250fr) minmax(0, 430fr) minmax(0, 289fr); grid-template-areas: "title wave text img"; }
+  :is(.tsv-v4, .tsv-v6) .tsv-img { justify-self: end; width: calc(264 * var(--pu)); }
+}
+@media (min-width: 1025px) and (hover: hover) and (pointer: coarse) {
+  .tsv-v6 .ig-svc__row { grid-template-columns: minmax(0, 335fr) minmax(0, 250fr) minmax(0, 430fr) minmax(0, 289fr); grid-template-areas: "title wave text img"; }
+  .tsv-v6 .tsv-img { justify-self: end; width: calc(264 * var(--pu)); }
+}
+
+/* 5 · cards, three across */
+.tsv-v5.ig-svc.is-design { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, calc(48 * var(--pu)), 64px); row-gap: calc(100 * var(--pu)); }
+.tsv-v5 .ig-svc__row { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; align-content: start;
+  row-gap: clamp(14px, calc(22 * var(--pu)), 30px); align-items: start; }
+.tsv-v5 .ig-svc__title { font-size: calc(var(--h-l) * .7); }
+.tsv-v5 .ig-svc__wave { justify-self: start; width: 150px; }
+.tsv-v5 .ig-svc__row > .tsv-img { grid-area: 1 / 1; } .tsv-v5 .ig-svc__row > .ig-svc__title { grid-area: 2 / 1; } .tsv-v5 .ig-svc__row > .ig-svc__wave { grid-area: 3 / 1; } .tsv-v5 .ig-svc__row > .ig-svc__text { grid-area: 4 / 1; }
+@media (max-width: 1024px) { .tsv-v5.ig-svc.is-design { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; } .tsv-v5 .ig-svc__title { font-size: calc(var(--h-l) * .85); } }
+
+/* phones (1, 2, 4, 5): the image full width above the title */
+@media (max-width: 760px) {
+  :is(.tsv-v1, .tsv-v2, .tsv-v4, .tsv-v6) .ig-svc__row { grid-template-areas: "img" "title" "wave" "text"; }
+  :is(.tsv-v1, .tsv-v2, .tsv-v4, .tsv-v6) .tsv-img { margin-bottom: 6px; }
+  .tsv-v4 .ig-svc__row { grid-template-areas: "img" "title" "text" "wave"; }   /* variant 4 on phones: image, title, text, the wave last */
+  .tsv-v2 .ig-svc__wave { justify-self: start; }
+  .tsv-v5.ig-svc.is-design { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
+  .tsv-v5 .ig-svc__row { row-gap: 18px; }
+  .tsv-v5 .ig-svc__title { font-size: var(--h-l); }
+  .tsv-v5 .tsv-img { margin-bottom: 6px; }
+}
+
+/* 6 · a larger image in the cursor's place that follows it (computers with a mouse, 1025 px and up) */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .tsv-v6 .ig-svc__row { grid-template-areas: "title wave text ."; }
+  .tsv-v6 .ig-svc__row > .tsv-img { display: none; }
+  .tsv-v6.tsv-js { cursor: none; }
+}
+.tsv-float { position: fixed; left: 0; top: 0; z-index: 40; width: clamp(300px, calc(420 * var(--pu)), 600px); aspect-ratio: 4 / 3; margin: 0;
+  border-radius: 6px; overflow: hidden; pointer-events: none; opacity: 0; scale: .55; will-change: transform;
+  transition: opacity .3s ease, scale .55s cubic-bezier(.22, .61, .36, 1); box-shadow: 0 24px 60px rgba(10, 25, 40, .22); }
+.tsv-float.is-on { opacity: 1; scale: 1; }
+.tsv-float picture, .tsv-float img { display: block; width: 100%; height: 100%; }
+.tsv-float img { object-fit: cover; }
+</style>
+<section style="--ig-pt-d:var(--ig-s8);--ig-pt-t:var(--ig-s8);--ig-pt-m:var(--ig-s8);--ig-pb-d:var(--ig-s8);--ig-pb-t:var(--ig-s8);--ig-pb-m:var(--ig-s8)" class="ig-section tone-light alignfull ig-page-services wp-block-imagient-section"><div class="ig-container is-gutter">
+<div style="--accent:var(--wp--preset--color--agency, #3189a9)" class="ig-svc is-design tsv tsv-v4"><div class="ig-svc__row"><h3 class="ig-svc__title">Agricultural Commodities Agency</h3><svg class="ig-svc__wave" viewBox="0 0 212 26" data-mark="wave" aria-hidden="true" focusable="false"><defs><linearGradient id="tsv4w3g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="212" y2="0"><stop offset="1" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="tsv4w3" maskUnits="userSpaceOnUse" x="-20" y="-80" width="252" height="186"><rect x="-20" y="-80" width="252" height="186" fill="url(#tsv4w3g)"/></mask></defs><path d="M0.2 14.47C93.3 54.73 126.45-31.67 211.2 14.47" mask="url(#tsv4w3)"/></svg><p class="ig-svc__text">We handle ships which load or discharge 25% of all agricultural products exported and imported via Romanian ports, including grain, oil seeds, meals, edible oils and sugar.</p><figure class="tsv-img"><picture><source type="image/avif" srcset="https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-agricultural-480.avif 480w, https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-agricultural-800.avif 800w, https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-agricultural-1200.avif 1200w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1024px) 38vw, 22vw"><img src="https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-agricultural-1200.webp" width="1200" height="900" alt="" loading="lazy" decoding="async"></picture></figure></div><div class="ig-svc__row"><h3 class="ig-svc__title">Tanker Agency</h3><svg class="ig-svc__wave" viewBox="0 0 212 26" data-mark="wave" aria-hidden="true" focusable="false"><defs><linearGradient id="tsv4w4g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="212" y2="0"><stop offset="1" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="tsv4w4" maskUnits="userSpaceOnUse" x="-20" y="-80" width="252" height="186"><rect x="-20" y="-80" width="252" height="186" fill="url(#tsv4w4g)"/></mask></defs><path d="M0.2 14.47C93.3 54.73 126.45-31.67 211.2 14.47" mask="url(#tsv4w4)"/></svg><p class="ig-svc__text">Our tanker agency operations cover 20% of tanker traffic in Romanian ports, including crude oil, petroleum products and liquid chemicals, on behalf of Romania’s largest petroleum company and other major traders.</p><figure class="tsv-img"><picture><source type="image/avif" srcset="https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-tanker-480.avif 480w, https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-tanker-800.avif 800w, https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-tanker-1200.avif 1200w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1024px) 38vw, 22vw"><img src="https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-tanker-1200.webp" width="1200" height="900" alt="" loading="lazy" decoding="async"></picture></figure></div><div class="ig-svc__row"><h3 class="ig-svc__title">Fertilizers Agency</h3><svg class="ig-svc__wave" viewBox="0 0 212 26" data-mark="wave" aria-hidden="true" focusable="false"><defs><linearGradient id="tsv4w5g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="212" y2="0"><stop offset="1" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="tsv4w5" maskUnits="userSpaceOnUse" x="-20" y="-80" width="252" height="186"><rect x="-20" y="-80" width="252" height="186" fill="url(#tsv4w5g)"/></mask></defs><path d="M0.2 14.47C93.3 54.73 126.45-31.67 211.2 14.47" mask="url(#tsv4w5)"/></svg><p class="ig-svc__text">More than 50% of fertilizer traffic through Romanian ports is handled by our agency, including imports, exports and transit cargoes, on behalf of Romania’s largest fertilizer producer and major local and international traders.</p><figure class="tsv-img"><picture><source type="image/avif" srcset="https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-fertilizers-480.avif 480w, https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-fertilizers-800.avif 800w, https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-fertilizers-985.avif 985w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1024px) 38vw, 22vw"><img src="https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-fertilizers-985.webp" width="1200" height="900" alt="" loading="lazy" decoding="async"></picture></figure></div><div class="ig-svc__row"><h3 class="ig-svc__title">Agency for Steel Products and General Cargo</h3><svg class="ig-svc__wave" viewBox="0 0 212 26" data-mark="wave" aria-hidden="true" focusable="false"><defs><linearGradient id="tsv4w6g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="212" y2="0"><stop offset="1" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="tsv4w6" maskUnits="userSpaceOnUse" x="-20" y="-80" width="252" height="186"><rect x="-20" y="-80" width="252" height="186" fill="url(#tsv4w6g)"/></mask></defs><path d="M0.2 14.47C93.3 54.73 126.45-31.67 211.2 14.47" mask="url(#tsv4w6)"/></svg><p class="ig-svc__text">Our expertise covers tramp and break-bulk liner vessels, with parceling services between the Black Sea and North/Central America, Middle East, Indian Subcontinent and Far East, plus cargo supervision, port captain and customs services.</p><figure class="tsv-img"><picture><source type="image/avif" srcset="https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-steel-general-cargo-480.avif 480w, https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-steel-general-cargo-800.avif 800w, https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-steel-general-cargo-1200.avif 1200w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1024px) 38vw, 22vw"><img src="https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-steel-general-cargo-1200.webp" width="1200" height="900" alt="" loading="lazy" decoding="async"></picture></figure></div><div class="ig-svc__row"><h3 class="ig-svc__title">Agency for Passenger and Naval Vessels</h3><svg class="ig-svc__wave" viewBox="0 0 212 26" data-mark="wave" aria-hidden="true" focusable="false"><defs><linearGradient id="tsv4w7g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="212" y2="0"><stop offset="1" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="tsv4w7" maskUnits="userSpaceOnUse" x="-20" y="-80" width="252" height="186"><rect x="-20" y="-80" width="252" height="186" fill="url(#tsv4w7g)"/></mask></defs><path d="M0.2 14.47C93.3 54.73 126.45-31.67 211.2 14.47" mask="url(#tsv4w7)"/></svg><p class="ig-svc__text">For passenger, naval and auxiliary vessels, we draw on intra-group expertise and resources in ship agency, bunkering, logistics, procurement, storage, chandling, supply and transport to meet the requirements of shipowners and operators.</p><figure class="tsv-img"><picture><source type="image/avif" srcset="https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-passenger-naval-480.avif 480w, https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-passenger-naval-800.avif 800w, https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-passenger-naval-1200.avif 1200w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1024px) 38vw, 22vw"><img src="https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-passenger-naval-1200.webp" width="1200" height="900" alt="" loading="lazy" decoding="async"></picture></figure></div><div class="ig-svc__row"><h3 class="ig-svc__title">River Ships Agency</h3><svg class="ig-svc__wave" viewBox="0 0 212 26" data-mark="wave" aria-hidden="true" focusable="false"><defs><linearGradient id="tsv4w8g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="212" y2="0"><stop offset="1" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="tsv4w8" maskUnits="userSpaceOnUse" x="-20" y="-80" width="252" height="186"><rect x="-20" y="-80" width="252" height="186" fill="url(#tsv4w8g)"/></mask></defs><path d="M0.2 14.47C93.3 54.73 126.45-31.67 211.2 14.47" mask="url(#tsv4w8)"/></svg><p class="ig-svc__text">We provide agency services for river vessels, barges and pushers in all Romanian ports, including channel transit formalities, pilotage and towage coordination, customs transit procedures and brokerage for cargo transported via inland waterways.</p><figure class="tsv-img"><picture><source type="image/avif" srcset="https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-river-ships-480.avif 480w, https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-river-ships-800.avif 800w, https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-river-ships-1200.avif 1200w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1024px) 38vw, 22vw"><img src="https://aries-staging.imagient.ro/wp-content/uploads/2026/12/test-svc-river-ships-1200.webp" width="1200" height="900" alt="" loading="lazy" decoding="async"></picture></figure></div></div></div></section>
+<script id="tsv-v4-wave">
+/* DRAFT test page only. On phones each row is tall (image, title, text, the wave last), so the site's entrances, timed
+   by the row's top, end before the title, the text and the wave are on screen. Here each part comes in as it reaches
+   the screen, in the site's own way: the image scales in, the title and the text rise in, the wave draws from the left. */
+(function () {
+  if (!matchMedia('(max-width: 760px)').matches) return;
+  var tries = 0;
+  (function go() {
+    var g = window.gsap, ST = window.ScrollTrigger, rows = [].slice.call(document.querySelectorAll('.tsv-v4 .ig-svc__row'));
+    if (g ? (ST ? rows.length : false) : false) {
+      var all = ST.getAll();
+      rows.forEach(function (row) {
+        if (row._tsvAnim) return;
+        var mine = all.filter(function (st) { return st.trigger === row; });
+        if (mine.length < 3) return;   // the site has not set this row up yet (title, text, wave)
+        mine.forEach(function (st) { var a = st.animation; st.kill(); if (a) a.kill(); });
+        var title = row.querySelector('.ig-svc__title'), text = row.querySelector('.ig-svc__text'), fig = row.querySelector('.tsv-img'), wave = row.querySelector('.ig-svc__wave');
+        g.set([title, text], { clearProps: 'opacity,transform' });
+        if (fig) g.from(fig, { scale: 0.94, opacity: 0, ease: 'none', scrollTrigger: { trigger: fig, start: 'top 94%', end: 'top 64%', scrub: 0.6 } });
+        g.from(title, { y: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: title, start: 'top 96%', end: 'top 72%', scrub: 0.6 } });
+        g.from(text, { y: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: text, start: 'top 96%', end: 'top 70%', scrub: 0.6 } });
+        var stops = wave ? wave.querySelectorAll('stop') : [];
+        if (stops.length > 1) {
+          var show = function (p) { stops[0].setAttribute('offset', Math.max(0, Math.min(1, p - 0.18)).toFixed(4)); stops[1].setAttribute('offset', Math.max(0, Math.min(1, p)).toFixed(4)); };
+          var o = { p: 0 }; show(0);
+          g.to(o, { p: 1.18, ease: 'none', onUpdate: function () { show(o.p); }, scrollTrigger: { trigger: wave, start: 'top 95%', end: 'top 55%', scrub: 1 } });
+        }
+        row._tsvAnim = true;
+      });
+      if (rows.every(function (r) { return r._tsvAnim; })) { ST.refresh(); return; }
+    }
+    if (tries++ < 60) setTimeout(go, 250);
+  })();
+})();
+</script>
+<!-- /wp:html -->
+
+<!-- wp:imagient/cover {"imageUrl":"https://aries-staging.imagient.ro/wp-content/themes/aries/assets/images/shipping-agency-port.webp","alt":"The bulk carrier Lausanne moored at the grain terminal","shade":"tint"} -->
+<!-- wp:heading {"className":"ig-page-statement"} -->
+<h2 class="wp-block-heading ig-page-statement"></h2>
+<!-- /wp:heading -->
+<!-- /wp:imagient/cover -->

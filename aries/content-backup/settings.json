@@ -1,0 +1,14 @@
+{
+  "title": "Aries Group",
+  "description": "Where possibilities arise",
+  "url": "https://aries-staging.imagient.ro",
+  "timezone": "",
+  "date_format": "F j, Y",
+  "time_format": "g:i a",
+  "start_of_week": 1,
+  "language": "en_US",
+  "show_on_front": "page",
+  "page_on_front": 8,
+  "page_for_posts": 0,
+  "page_for_privacy_policy": 3
+}

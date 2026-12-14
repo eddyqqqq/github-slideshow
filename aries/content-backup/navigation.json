@@ -1,0 +1,9 @@
+[
+  {
+    "id": 4,
+    "slug": "navigation",
+    "title": "Navigation",
+    "status": "publish",
+    "content": "<!-- wp:page-list /-->"
+  }
+]
