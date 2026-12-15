@@ -28,7 +28,7 @@
     "inc/helpers.php": "d4ce584c95417b7d9febe42fb6f20d5509883e6712b2481d9b2243596e018886",
     "inc/layout.php": "db178ad514aa649b56fe0ae2b87b9409efc55bda269822172d90e113c92962b3",
     "inc/login.php": "3dd32c75c0a7f86dacc31a27e099465a936322a285ad3ae0ce519a5b408ffc0e",
-    "inc/pages.php": "6fbcf923159c54dab6d725303693670878fc81cc1278e855636434bbd91d8e9f",
+    "inc/pages.php": "1b6fb64ceedaaa074d8963f01d14b0c83ac3c0526dad8ef0a66be8074dbad4b0",
     "inc/style.php": "56b0c45410aa71425e1bfbeb82ed4e88ede4c5082677b6aac7fbdd538091d5d8",
     "inc/svg-media.php": "bf440754b1c64f0ea1a2871f445aa18f643d791865834ddd9c235f9422c9e291"
    }
@@ -113,10 +113,10 @@
     "assets/images/svc-agency-agricultural-480.avif": "2a00605fdca0834d2cc7a132f45b4e7504388892dad0e75dab6fde0e59bd63c1",
     "assets/images/svc-agency-agricultural-800.avif": "e8d21fa2ccadb463301fcdc53b8f9eaf6dd32f098676e4f7e0f3ae49d610123b",
     "assets/images/svc-agency-agricultural.webp": "6df80aed8121b1de52706283adfd7e0cec757e9880d4cb9858481fa6e8997bef",
-    "assets/images/svc-agency-fertilizers-480.avif": "8bfd375061a6df154845b4a4be71ab7fc48b3bfb6e9850614d1e86f86299847f",
-    "assets/images/svc-agency-fertilizers-800.avif": "71848b7ad9e23b37c77fdf8b9e8ed7ead4eccd712eb0a4647b47ce0dfdd9ae1a",
-    "assets/images/svc-agency-fertilizers-985.avif": "89a1bdad2e1f9f757d9bf88a798c3400f8b6d4940159aad18e07245848ad667b",
-    "assets/images/svc-agency-fertilizers.webp": "ac0d32949342e6a5d4bbbaafc03a981741872cd8f9bffc494c200bc5609d04f1",
+    "assets/images/svc-agency-fertilizers-480.avif": "1a3d474cc0da52ec054c6358a7df4c8de65c0d5ca052b40bdcc4a94292e4a4dd",
+    "assets/images/svc-agency-fertilizers-800.avif": "28ed65fec386be11f6c2e849a481d76ad0710bb7d9f7e52bd5db5709daef9152",
+    "assets/images/svc-agency-fertilizers-985.avif": "4b238cf085d288c8eb069a70c3419c7de901eff3efb47e0cbb78330edbfa1e56",
+    "assets/images/svc-agency-fertilizers.webp": "787a7e28238d4c42b7f4d7a925d1897b3039e42502fb5cecc95c3954085ec5ac",
     "assets/images/svc-agency-passengers-1200.avif": "b8d19373fa9f87a5461a291dc81c70c38bb47ca9b04b3fa3a0d335a047650652",
     "assets/images/svc-agency-passengers-480.avif": "d367ffc1dbac33855863b13a37eb1320228f9c37c87c7dcdc18d7d5c987320a4",
     "assets/images/svc-agency-passengers-800.avif": "5efc7e4c48a4251ae1b7ae1614bf361e0f8603ceeaed28e2863b8d36c40d5912",
