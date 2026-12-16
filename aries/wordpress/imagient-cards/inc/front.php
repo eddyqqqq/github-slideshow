@@ -209,7 +209,7 @@ h1{font-weight:600;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spaci
 		<?php if ( $p['address'] ) : ?><a href="<?php echo esc_url( $map ); ?>" target="_blank" rel="noopener"><i></i><?php echo esc_html( $p['address'] ); ?></a><?php endif; ?>
 		<?php if ( $p['linkedin'] ) : ?><a href="<?php echo esc_url( $p['linkedin'] ); ?>" target="_blank" rel="noopener"><i></i>LinkedIn</a><?php endif; ?>
 	</div>
-	<div class="ft"><b>Where possibilities arise</b><a href="<?php echo esc_url( $home ); ?>"><?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></a><span class="by">Made by <a href="https://imagient.com/" target="_blank" rel="noopener">Imagient</a></span></div>
+	<div class="ft"><b>Where possibilities arise</b><a href="<?php echo esc_url( $home ); ?>"><?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></a><span class="by">made by <a href="https://imagient.com/" target="_blank" rel="noreferrer noopener">imagient</a></span></div>
 </div>
 <script>
 // the animations start once the page is on screen and has settled: half a second after it loads, or after it comes to
