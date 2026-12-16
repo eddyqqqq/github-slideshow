@@ -118,6 +118,7 @@ function imagient_cards_page( $p ) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className+=' js'</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="<?php echo esc_attr( $c ); ?>">
 <title><?php echo esc_html( $p['name'] . ' – ' . $p['co']['name'] ); ?></title>
@@ -135,13 +136,18 @@ a{color:inherit;text-decoration:none}
 .wrap{position:relative;max-width:480px;margin:0 auto;padding-bottom:28px}
 .top .lg-group path[fill="#005DAC"]{fill:#fff}.top .lg-group path[fill="white"]{fill:var(--c)}.top .lg-group path:not([fill]),.top .lg-group path[fill="black"]{fill:#fff}
 .band{position:absolute;left:0;bottom:84px;width:100%;height:clamp(84px,24vw,170px)}
-/* the ribbon comes in from the left, with a soft front, as on the site's home page; then the card */
-.band{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 60%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;animation:igc-in 1.8s cubic-bezier(.3,.6,.2,1) .15s forwards}
-@keyframes igc-in{to{-webkit-mask-position:0 0;mask-position:0 0}}
-.top .lg{animation:igc-up .7s ease-out both}
-.card{animation:igc-up .7s cubic-bezier(.2,.7,.2,1) .35s both}.list{animation:igc-up .7s cubic-bezier(.2,.7,.2,1) .5s both}.ft{animation:igc-up .7s ease-out .65s both}
-@keyframes igc-up{from{opacity:0;transform:translateY(18px)}}
-@media (prefers-reduced-motion:reduce){.band,.top .lg,.card,.list,.ft{animation:none;-webkit-mask-position:0 0;mask-position:0 0}}
+/* the ribbon comes in from the left, with a soft front, as on the site's home page; then the logo, the card, the
+   list. Only once the page is on screen (html.go, set by the script at the end): opened from the iPhone's code
+   scanner, the page loads in a sheet that is still sliding up */
+@media (prefers-reduced-motion:no-preference){
+.js .band{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 60%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
+.js .top .lg,.js .card,.js .list,.js .ft{opacity:0}
+.go .band{animation:igc-in 1.8s cubic-bezier(.3,.6,.2,1) .1s forwards}
+.go .top .lg{animation:igc-up .7s ease-out both}
+.go .card{animation:igc-up .7s cubic-bezier(.2,.7,.2,1) .3s both}.go .list{animation:igc-up .7s cubic-bezier(.2,.7,.2,1) .45s both}.go .ft{animation:igc-up .7s ease-out .6s both}
+}
+@keyframes igc-in{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes igc-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .card{position:relative;margin:-70px 16px 0;background:#fff;border-radius:18px;padding:24px 22px 22px;box-shadow:0 10px 30px rgba(15,40,70,.12);z-index:3}
 h1{font-weight:400;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spacing:-.3px;overflow-wrap:anywhere}
 .tt{color:#56657a;font-size:16px;margin-top:6px}.co{color:var(--c);font-size:15px;font-weight:600;margin-top:4px}
@@ -183,6 +189,23 @@ h1{font-weight:400;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spaci
 	</div>
 	<div class="ft"><b>Where possibilities arise</b><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></a></div>
 </div>
+<script>
+// the animations start once the page is on screen and has settled: half a second after it loads, or after it comes to
+// the front; in any case after 3 s
+(function () {
+	var h = document.documentElement, done = false;
+	function go() { if (!done) { done = true; requestAnimationFrame(function () { h.className += ' go'; }); } }
+	function arm() {
+		if ('hidden' === document.visibilityState) {
+			document.addEventListener('visibilitychange', function v() { if ('visible' === document.visibilityState) { document.removeEventListener('visibilitychange', v); setTimeout(go, 350); } });
+		} else {
+			setTimeout(go, 500);
+		}
+	}
+	if ('complete' === document.readyState) { arm(); } else { addEventListener('load', arm); }
+	setTimeout(go, 3000);
+})();
+</script>
 </body>
 </html>
 	<?php
