@@ -168,17 +168,19 @@ a{color:inherit;text-decoration:none}
 }
 @keyframes igc-in{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes igc-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.card{position:relative;margin:-70px 16px 0;background:#fff;border-radius:18px;padding:24px 22px 22px;box-shadow:0 10px 30px rgba(15,40,70,.12);z-index:3}
-h1{font-weight:400;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spacing:-.3px;overflow-wrap:anywhere}
+.card{position:relative;margin:-70px 16px 0;background:#fff;border-radius:6px;padding:24px 22px 22px;box-shadow:0 10px 30px rgba(15,40,70,.12);z-index:3}
+h1{font-weight:600;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
 .tt{color:#56657a;font-size:16px;margin-top:6px}.co{color:var(--d);font-size:15px;font-weight:600;margin-top:4px}
-.save{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:20px;background:var(--d);color:#fff;border-radius:12px;height:54px;font-size:18px;font-weight:600}
+.save{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:20px;background:var(--d);color:#fff;border-radius:3px;height:54px;font-size:18px;font-weight:600}
 .save:active{opacity:.85}
 .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.row a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;border-radius:12px;background:var(--t);color:var(--d);font-size:12px}
-.list{margin:16px 16px 0;background:#fff;border-radius:18px;padding:6px 18px}
+.row a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;border-radius:3px;background:var(--t);color:var(--d);font-size:12px}
+.list{margin:16px 16px 0;background:#fff;border-radius:6px;padding:6px 18px}
 .list a{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #e8edf3;font-size:15px;color:#22324a;word-break:break-word}
-.list a:last-child{border:0}.list svg{color:var(--c);flex:none}
-.ft{padding:26px 28px 6px;color:var(--d)}.ft b{display:block;font-weight:400;font-size:24px}.ft a{font-size:14px;color:#56657a}
+.list a:last-child{border:0}.list i{flex:none;width:11px;height:11px;background:var(--c)}
+/* the slogan as in the site's footer: the Group's blue, SemiBold */
+.ft{padding:26px 28px 6px}.ft b{display:block;color:#145fad;font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-.02em;margin-bottom:6px}.ft a{font-size:14px;color:#56657a}
+.by{display:block;margin-top:22px;text-align:right;font-size:12px;color:#8995a6}.by a{font-size:12px;color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -195,19 +197,19 @@ h1{font-weight:400;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spaci
 		<div class="row">
 			<?php if ( $p['phone'] ) : ?><a href="<?php echo esc_url( $tel( $p['phone'] ), array( 'tel' ) ); ?>"><?php echo $i( 'call' ); // phpcs:ignore ?>Call</a><?php endif; ?>
 			<?php if ( $p['email'] ) : ?><a href="<?php echo esc_url( 'mailto:' . $p['email'], array( 'mailto' ) ); ?>"><?php echo $i( 'mail' ); // phpcs:ignore ?>Email</a><?php endif; ?>
-			<a href="<?php echo esc_url( $p['website'] ); ?>"><?php echo $i( 'web' ); // phpcs:ignore ?>Website</a>
+			<a href="<?php echo esc_url( $home ); ?>"><?php echo $i( 'web' ); // phpcs:ignore ?>Website</a>
 			<?php if ( $p['address'] ) : ?><a href="<?php echo esc_url( $map ); ?>" target="_blank" rel="noopener"><?php echo $i( 'pin' ); // phpcs:ignore ?>Map</a><?php endif; ?>
 		</div>
 	</div>
 	<div class="list">
-		<?php if ( $p['phone'] ) : ?><a href="<?php echo esc_url( $tel( $p['phone'] ), array( 'tel' ) ); ?>"><?php echo $i( 'call' ); // phpcs:ignore ?><?php echo esc_html( $p['phone'] ); ?></a><?php endif; ?>
-		<?php if ( $p['phone2'] ) : ?><a href="<?php echo esc_url( $tel( $p['phone2'] ), array( 'tel' ) ); ?>"><?php echo $i( 'call' ); // phpcs:ignore ?><?php echo esc_html( $p['phone2'] ); ?></a><?php endif; ?>
-		<?php if ( $p['email'] ) : ?><a href="<?php echo esc_url( 'mailto:' . $p['email'], array( 'mailto' ) ); ?>"><?php echo $i( 'mail' ); // phpcs:ignore ?><?php echo esc_html( $p['email'] ); ?></a><?php endif; ?>
-		<?php if ( $p['email2'] ) : ?><a href="<?php echo esc_url( 'mailto:' . $p['email2'], array( 'mailto' ) ); ?>"><?php echo $i( 'mail' ); // phpcs:ignore ?><?php echo esc_html( $p['email2'] ); ?></a><?php endif; ?>
-		<?php if ( $p['address'] ) : ?><a href="<?php echo esc_url( $map ); ?>" target="_blank" rel="noopener"><?php echo $i( 'pin' ); // phpcs:ignore ?><?php echo esc_html( $p['address'] ); ?></a><?php endif; ?>
-		<?php if ( $p['linkedin'] ) : ?><a href="<?php echo esc_url( $p['linkedin'] ); ?>" target="_blank" rel="noopener"><?php echo $i( 'in' ); // phpcs:ignore ?>LinkedIn</a><?php endif; ?>
+		<?php if ( $p['phone'] ) : ?><a href="<?php echo esc_url( $tel( $p['phone'] ), array( 'tel' ) ); ?>"><i></i><?php echo esc_html( $p['phone'] ); ?></a><?php endif; ?>
+		<?php if ( $p['phone2'] ) : ?><a href="<?php echo esc_url( $tel( $p['phone2'] ), array( 'tel' ) ); ?>"><i></i><?php echo esc_html( $p['phone2'] ); ?></a><?php endif; ?>
+		<?php if ( $p['email'] ) : ?><a href="<?php echo esc_url( 'mailto:' . $p['email'], array( 'mailto' ) ); ?>"><i></i><?php echo esc_html( $p['email'] ); ?></a><?php endif; ?>
+		<?php if ( $p['email2'] ) : ?><a href="<?php echo esc_url( 'mailto:' . $p['email2'], array( 'mailto' ) ); ?>"><i></i><?php echo esc_html( $p['email2'] ); ?></a><?php endif; ?>
+		<?php if ( $p['address'] ) : ?><a href="<?php echo esc_url( $map ); ?>" target="_blank" rel="noopener"><i></i><?php echo esc_html( $p['address'] ); ?></a><?php endif; ?>
+		<?php if ( $p['linkedin'] ) : ?><a href="<?php echo esc_url( $p['linkedin'] ); ?>" target="_blank" rel="noopener"><i></i>LinkedIn</a><?php endif; ?>
 	</div>
-	<div class="ft"><b>Where possibilities arise</b><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></a></div>
+	<div class="ft"><b>Where possibilities arise</b><a href="<?php echo esc_url( $home ); ?>"><?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></a><span class="by">Made by <a href="https://imagient.com/" target="_blank" rel="noopener">Imagient</a></span></div>
 </div>
 <script>
 // the animations start once the page is on screen and has settled: half a second after it loads, or after it comes to
