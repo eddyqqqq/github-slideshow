@@ -129,7 +129,7 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:480px;margin:0 auto;padding-bottom:28px}
 .top{position:relative;background:var(--c);height:300px;overflow:hidden;padding:44px 28px}
 .top .lg{position:relative;z-index:2;width:62px;height:auto;display:block}
-.top .lg-group path[fill="#005DAC"]{fill:#fff}.top .lg-group path[fill="white"]{fill:var(--c)}.top .lg-group path:not([fill]){fill:#fff}
+.top .lg-group path[fill="#005DAC"]{fill:#fff}.top .lg-group path[fill="white"]{fill:var(--c)}.top .lg-group path:not([fill]),.top .lg-group path[fill="black"]{fill:#fff}
 .band{position:absolute;left:-10px;right:-10px;bottom:20px;height:150px}
 .card{position:relative;margin:-70px 16px 0;background:#fff;border-radius:18px;padding:26px 22px 22px;box-shadow:0 10px 30px rgba(15,40,70,.12);z-index:3}
 .av{width:84px;height:84px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:600;margin-top:-68px;border:4px solid #fff;overflow:hidden}
