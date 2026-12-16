@@ -16,28 +16,20 @@
 			qr.addData(text, 'Byte');
 			qr.make();
 		}
-		var n = qr.getModuleCount(), s = n + 2 * margin, out = [];
-		function eye(r, c) {
-			return r < 7 && c < 7 || r < 7 && c >= n - 7 || r >= n - 7 && c < 7;
-		}
-		out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + s + ' ' + s + '" width="' + s * 10 + '" height="' + s * 10 + '" shape-rendering="geometricPrecision">');
-		if (margin) {
-			out.push('<rect width="' + s + '" height="' + s + '" fill="#fff"/>');
-		}
-		out.push('<g fill="' + color + '">');
+		// the classic look: square modules that join up, square eyes, one path (no seams between modules)
+		var n = qr.getModuleCount(), s = n + 2 * margin, d = [], out = [];
 		for (var r = 0; r < n; r++) {
 			for (var c = 0; c < n; c++) {
-				if (!eye(r, c) && qr.isDark(r, c)) {
-					out.push('<rect x="' + (c + margin + 0.06) + '" y="' + (r + margin + 0.06) + '" width=".88" height=".88" rx=".32"/>');
+				if (qr.isDark(r, c)) {
+					d.push('M' + (c + margin) + ' ' + (r + margin) + 'h1v1h-1z');
 				}
 			}
 		}
-		[[0, 0], [0, n - 7], [n - 7, 0]].forEach(function (e) {
-			var x = e[1] + margin, y = e[0] + margin;
-			out.push('<rect x="' + (x + 0.5) + '" y="' + (y + 0.5) + '" width="6" height="6" rx="1.9" fill="none" stroke="' + color + '" stroke-width="1"/>');
-			out.push('<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" rx=".9"/>');
-		});
-		out.push('</g></svg>');
+		out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + s + ' ' + s + '" width="' + s * 10 + '" height="' + s * 10 + '">');
+		if (margin) {
+			out.push('<rect width="' + s + '" height="' + s + '" fill="#fff"/>');
+		}
+		out.push('<path fill="' + color + '" d="' + d.join('') + '"/></svg>');
 		return out.join('');
 	}
 	window.igcQrSvg = igcQrSvg;

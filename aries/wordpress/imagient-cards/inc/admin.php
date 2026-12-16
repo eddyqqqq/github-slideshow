@@ -52,15 +52,14 @@ function imagient_cards_box_print( $post ) {
 		echo '<p>Publish the person to get their link, QR code and print files.</p>';
 		return;
 	}
-	$print = function ( $mm ) use ( $post ) {
-		return add_query_arg( array( 'action' => 'igc_print', 'post' => $post->ID, 'qr' => $mm, '_wpnonce' => wp_create_nonce( 'igc_print_' . $post->ID ) ), admin_url( 'admin-post.php' ) );
+	$print = function () use ( $post ) {
+		return add_query_arg( array( 'action' => 'igc_print', 'post' => $post->ID, '_wpnonce' => wp_create_nonce( 'igc_print_' . $post->ID ) ), admin_url( 'admin-post.php' ) );
 	};
 	echo '<p><a href="' . esc_url( $p['url'] ) . '" target="_blank" rel="noopener"><strong>' . esc_html( preg_replace( '#^https?://#', '', $p['url'] ) ) . '</strong></a>' . ( '1' !== $p['active'] ? ' <em>(off)</em>' : '' ) . '</p>';
 	echo '<div id="igc-qr" data-qr="' . esc_attr( $p['qr'] ) . '" data-color="#135eac" data-name="' . esc_attr( sanitize_title( $p['name'] ) ) . '" style="width:150px;margin:8px 0 12px"></div>';
 	echo '<p><strong>Card for the print shop</strong> (PDF, 3 mm bleed)</p>';
-	echo '<p><a class="button button-primary" href="' . esc_url( $print( 12 ) . '&download=1' ) . '" target="_blank">Download PDF – QR 12 mm</a></p>';
-	echo '<p><a class="button" href="' . esc_url( $print( 10 ) . '&download=1' ) . '" target="_blank">Download PDF – QR 10 mm</a></p>';
-	echo '<p><a href="' . esc_url( $print( 12 ) ) . '" target="_blank">See the card</a> · <a href="' . esc_url( $print( 10 ) ) . '" target="_blank">with the 10 mm QR</a></p>';
+	echo '<p><a class="button button-primary" href="' . esc_url( $print() . '&download=1' ) . '" target="_blank">Download PDF</a></p>';
+	echo '<p><a href="' . esc_url( $print() ) . '" target="_blank">See the card</a></p>';
 	echo '<p><button type="button" class="button" data-igc-download="svg">Download QR (SVG)</button> <button type="button" class="button" data-igc-download="png">PNG</button></p>';
 	echo '<p><a href="' . esc_url( $p['vcf'] ) . '">Contact file (.vcf)</a></p>';
 	echo '<p class="description">The PDF has two pages, front and back, of 96 × 61 mm: the 90 × 55 mm card with 3 mm bleed on each side. It goes to the print shop as it is.</p>';

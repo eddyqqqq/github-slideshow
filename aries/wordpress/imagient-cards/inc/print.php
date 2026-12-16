@@ -15,18 +15,17 @@ add_action( 'admin_post_igc_print', function () {
 	if ( ! $p || ! $p['code'] ) {
 		wp_die( 'This person has no card yet: publish them first.' );
 	}
-	$mm = isset( $_GET['qr'] ) && '10' === $_GET['qr'] ? 10 : 12;
-	imagient_cards_print_page( $p, $mm, ! empty( $_GET['download'] ) );
+	imagient_cards_print_page( $p, ! empty( $_GET['download'] ) );
 	exit;
 } );
 
-function imagient_cards_print_page( $p, $mm, $download = false ) {
+function imagient_cards_print_page( $p, $download = false ) {
 	$font  = function ( $w ) {
 		return esc_url( get_theme_file_uri( 'assets/fonts/area-' . $w . '.woff2' ) );
 	};
 	// the card's design is measured in pixels at 300 dpi (1063 × 650 for 90 × 55 mm), written here in mm; the QR sits
-	// right, its bottom level with the address line
-	$q     = (int) round( $mm / 25.4 * 300 );
+	// right, as wide as the logo above it (about 9 mm), its bottom level with the address line
+	$q     = 107;
 	$u     = function ( $px ) {
 		return round( $px * 90 / 1063, 3 ) . 'mm'; // phpcs:ignore -- a number
 	};
@@ -34,7 +33,7 @@ function imagient_cards_print_page( $p, $mm, $download = false ) {
 	$qy    = 560 - $q;
 	$lines = array_filter( array( $p['phone'], $p['phone2'], $p['email'], $p['email2'], $p['address'] ) );
 	$back  = IMAGIENT_CARDS_URL . 'assets/backs/' . $p['co']['back'];
-	$file  = sanitize_title( $p['name'] ) . '-card-qr' . $mm . 'mm';
+	$file  = sanitize_title( $p['name'] ) . '-card';
 	?><!doctype html>
 <html lang="en">
 <head>
@@ -62,7 +61,7 @@ body{font-family:Area,sans-serif;color:#111;background:#e9edf2}
 </style>
 </head>
 <body data-back="<?php echo esc_url( $back ); ?>">
-<div class="bar"><strong><?php echo esc_html( $p['name'] ); ?></strong> · QR <?php echo (int) $mm; ?> mm · 90 × 55 mm, front and back
+<div class="bar"><strong><?php echo esc_html( $p['name'] ); ?></strong> · 90 × 55 mm, front and back
 	<button type="button" onclick="igcPrintPdf(this)">Download PDF for the print shop</button>
 	<button type="button" class="alt" onclick="print()">Print here</button>
 	<small>The PDF is ready to send: 96 × 61 mm pages (the 90 × 55 mm card with 3 mm bleed on each side, trim box set), front and back. "Print here" is for an office printer, at 90 × 55 mm.</small></div>
