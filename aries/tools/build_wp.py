@@ -235,7 +235,7 @@ def main():
             for f in sorted(names):
                 full = os.path.join(base, f)
                 rel = os.path.relpath(full, src).replace(os.sep, '/')
-                if f.startswith('.') or rel.startswith('assets/fonts/'):
+                if f.startswith('.') or rel.startswith('assets/fonts/') or rel == 'seed.json':
                     continue
                 files[rel] = hashlib.sha256(open(full, 'rb').read()).hexdigest()
                 if os.path.relpath(full, ROOT) not in tracked:

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Imagient Cards
  * Description: Digital business cards for the Aries people: each person gets a page at /c/CODE that a QR code on their printed card opens, with a "Save contact" button (vCard). From wp-admin: add or edit people, download their QR code and a print-ready card (90 × 55 mm, front and back).
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: Imagient
  * Author URI: https://imagient.ro
  * Requires at least: 6.5
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IMAGIENT_CARDS_VERSION', '1.0.1' );
+define( 'IMAGIENT_CARDS_VERSION', '1.0.2' );
 define( 'IMAGIENT_CARDS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IMAGIENT_CARDS_URL', plugin_dir_url( __FILE__ ) );
 
@@ -126,6 +126,38 @@ add_action( 'init', function () {
 		update_option( 'imagient_cards_rules', IMAGIENT_CARDS_VERSION );
 	}
 }, 99 );
+
+// people to add once: a seed.json put in the plugin's folder (kept out of the repository) is read on the next admin
+// page, each person whose code is not taken yet is added, and the file is deleted
+add_action( 'admin_init', function () {
+	$file = IMAGIENT_CARDS_DIR . 'seed.json';
+	if ( ! is_readable( $file ) || ! current_user_can( 'edit_posts' ) ) {
+		return;
+	}
+	$people = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	wp_delete_file( $file );
+	if ( ! is_array( $people ) ) {
+		return;
+	}
+	$keys = array_keys( imagient_cards_fields() );
+	foreach ( $people as $x ) {
+		$code = strtoupper( preg_replace( '/[^A-Za-z0-9\-]/', '', (string) ( $x['code'] ?? '' ) ) );
+		if ( '' === $code || empty( $x['first'] ) || get_posts( array( 'post_type' => 'ig_card', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_igc_code', 'meta_value' => $code ) ) ) { // phpcs:ignore WordPress.DB.SlowDBQuery
+			continue;
+		}
+		$name = trim( $x['first'] . ' ' . ( $x['last'] ?? '' ) );
+		$id   = wp_insert_post( array( 'post_type' => 'ig_card', 'post_status' => 'publish', 'post_title' => $name, 'post_name' => sanitize_title( $name ) ) );
+		if ( ! $id || is_wp_error( $id ) ) {
+			continue;
+		}
+		$x = array_merge( array( 'address' => '175 Mamaia Blvd., 900565 Constanta, Romania', 'website' => home_url( '/' ), 'active' => '1' ), $x, array( 'code' => $code ) );
+		foreach ( $keys as $k ) {
+			if ( isset( $x[ $k ] ) ) {
+				update_post_meta( $id, '_igc_' . $k, sanitize_text_field( (string) $x[ $k ] ) );
+			}
+		}
+	}
+} );
 
 require IMAGIENT_CARDS_DIR . 'inc/front.php';
 if ( is_admin() ) {
