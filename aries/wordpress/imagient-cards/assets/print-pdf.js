@@ -8,16 +8,33 @@
 	var MM = 72 / 25.4, TRIM_W = 90, TRIM_H = 55, BLEED = 3;
 	var enc = new TextEncoder();
 
-	function loadImg(src) {
+	// an image, tried twice (the second time past any cache) before giving up with a message that names it
+	function loadImg(src, what, again) {
 		return new Promise(function (ok, no) {
 			var i = new Image();
+			i.decoding = 'sync';
 			i.onload = function () { ok(i); };
-			i.onerror = no;
+			i.onerror = function () {
+				if (again || /^(data|blob):/.test(src)) {
+					no(new Error('the ' + what + ' did not load'));
+				} else {
+					loadImg(src + (src.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now(), what, true).then(ok, no);
+				}
+			};
 			i.src = src;
 		});
 	}
-	function svgImg(svg) {
-		return loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+	// an SVG as an image: well-formed for an image (one xmlns), from a blob, else from a data URL
+	async function svgImg(svg, what) {
+		svg = svg.replace(/(<svg\b[^>]*?)\s+xmlns="[^"]*"/, '$1').replace(/<svg\b/, '<svg xmlns="http://www.w3.org/2000/svg"');
+		var url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+		try {
+			return await loadImg(url, what);
+		} catch (e) {
+			return loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), what);
+		} finally {
+			setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+		}
 	}
 
 	/** The front: every part placed where the page shows it, at the scale of the canvas. */
@@ -35,12 +52,12 @@
 
 		// logo and QR: their SVG, coloured as on the page
 		var lg = document.querySelector('.logo svg');
-		var lsvg = lg.outerHTML.replace(/<svg\b/, '<svg xmlns="http://www.w3.org/2000/svg"').replace(/(<svg[^>]*>)/, '$1<style>.s{fill:#005DAC}.t{fill:#000}</style>');
+		var lsvg = lg.outerHTML.replace(/(<svg[^>]*>)/, '$1<style>.s{fill:#005DAC}.t{fill:#000}</style>');
 		var r = at(lg.getBoundingClientRect());
-		g.drawImage(await svgImg(lsvg), r.x, r.y, r.w, r.h);
+		g.drawImage(await svgImg(lsvg, 'logo'), r.x, r.y, r.w, r.h);
 		var qb = document.getElementById('igc-qr');
 		r = at(qb.getBoundingClientRect());
-		g.drawImage(await svgImg(window.igcQrSvg(qb.dataset.qr, qb.dataset.color || '#135eac', 0)), r.x, r.y, r.w, r.h);
+		g.drawImage(await svgImg(window.igcQrSvg(qb.dataset.qr, qb.dataset.color || '#135eac', 0), 'QR code'), r.x, r.y, r.w, r.h);
 
 		// the squares before the contact lines
 		g.fillStyle = '#135eac';
@@ -73,7 +90,7 @@
 
 	/** The back: the artwork (90 × 55 mm at 300 dpi), its last rows and columns stretched out into the bleed. */
 	async function back(src) {
-		var img = await loadImg(src), w = img.naturalWidth, h = img.naturalHeight, px = w / TRIM_W, b = Math.round(BLEED * px);
+		var img = await loadImg(src, 'back of the card'), w = img.naturalWidth, h = img.naturalHeight, px = w / TRIM_W, b = Math.round(BLEED * px);
 		var cv = document.createElement('canvas');
 		cv.width = w + 2 * b;
 		cv.height = h + 2 * b;
@@ -171,7 +188,10 @@
 			a.click();
 			setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
 		} catch (e) {
-			alert('The PDF could not be made in this browser: ' + e.message);
+			alert('The PDF could not be made: ' + (e && e.message ? e.message : String(e)) + '. Try again, or in Chrome.');
+			if (window.console) {
+				console.error(e);
+			}
 		} finally {
 			if (btn) {
 				btn.disabled = false;

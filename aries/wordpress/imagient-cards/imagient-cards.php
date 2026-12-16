@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Imagient Cards
  * Description: Digital business cards for the Aries people: each person gets a page at /business-card/name-surname that a QR code on their printed card opens (through a short link, /c/CODE), with a "Save contact" button (vCard). From wp-admin: add or edit people, download their QR code and a print-ready card (90 × 55 mm, front and back).
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Imagient
  * Author URI: https://imagient.ro
  * Requires at least: 6.5
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IMAGIENT_CARDS_VERSION', '1.2.0' );
+define( 'IMAGIENT_CARDS_VERSION', '1.2.1' );
 define( 'IMAGIENT_CARDS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IMAGIENT_CARDS_URL', plugin_dir_url( __FILE__ ) );
 
