@@ -167,6 +167,7 @@ def check_css(path):
 
 def main():
     plugin, theme = os.path.join(WP, 'imagient-blocks'), os.path.join(WP, 'aries')
+    cards = os.path.join(WP, 'imagient-cards')
     for css in (os.path.join(plugin, 'assets', 'aries.css'), os.path.join(plugin, 'assets', 'editor.css'), os.path.join(theme, 'style.css')):
         check_css(css)
     frames_php(plugin)
@@ -189,6 +190,9 @@ def main():
         os.makedirs(os.path.join(plugin, 'assets', 'logos'), exist_ok=True)
         with open(os.path.join(plugin, 'assets', 'logos', f), 'w') as out:
             out.write(svg)
+        # the business cards plugin draws them as they are
+        os.makedirs(os.path.join(cards, 'assets', 'logos'), exist_ok=True)
+        copy(os.path.join(ROOT, 'design', 'logos', f), os.path.join(cards, 'assets', 'logos', f))
     fonts = os.path.join(ROOT, 'fonts')
     if os.path.isdir(fonts):
         for f in os.listdir(fonts):
@@ -207,7 +211,7 @@ def main():
 
     dist = os.path.join(ROOT, 'dist')
     os.makedirs(dist, exist_ok=True)
-    for name, src in (('imagient-blocks', plugin), ('aries', theme)):
+    for name, src in (('imagient-blocks', plugin), ('aries', theme), ('imagient-cards', cards)):
         out = os.path.join(dist, name + '.zip')
         with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
             for base, _, files in os.walk(src):
@@ -225,7 +229,7 @@ def main():
     deployer = os.path.join(ROOT, 'wordpress', 'imagient-deploy')
     version = re.search(r'Version:\s*(\S+)', open(os.path.join(plugin, 'imagient-blocks.php')).read()).group(1)
     packages = {}
-    for slug, kind, src in (('imagient-blocks', 'plugin', plugin), ('aries', 'theme', theme), ('imagient-deploy', 'plugin', deployer)):
+    for slug, kind, src in (('imagient-blocks', 'plugin', plugin), ('aries', 'theme', theme), ('imagient-deploy', 'plugin', deployer), ('imagient-cards', 'plugin', cards)):
         rel_src = os.path.relpath(src, ROOT)
         files = {}
         for base, _, names in os.walk(src):

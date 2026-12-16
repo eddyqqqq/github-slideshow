@@ -1,0 +1,134 @@
+<?php
+/**
+ * Plugin Name: Imagient Cards
+ * Description: Digital business cards for the Aries people: each person gets a page at /c/CODE that a QR code on their printed card opens, with a "Save contact" button (vCard). From wp-admin: add or edit people, download their QR code and a print-ready card (90 × 55 mm, front and back).
+ * Version: 1.0.0
+ * Author: Imagient
+ * Author URI: https://imagient.ro
+ * Requires at least: 6.5
+ * Requires PHP: 7.4
+ * License: GPL-2.0-or-later
+ * Text Domain: imagient-cards
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'IMAGIENT_CARDS_VERSION', '1.0.0' );
+define( 'IMAGIENT_CARDS_DIR', plugin_dir_path( __FILE__ ) );
+define( 'IMAGIENT_CARDS_URL', plugin_dir_url( __FILE__ ) );
+
+/** The four companies: name, colour of the page and the QR, logo file, back of the printed card. */
+function imagient_cards_companies() {
+	return array(
+		'group'     => array( 'name' => 'Aries Group', 'color' => '#135eac', 'logo' => 'aries-group.svg', 'back' => 'back-group.png' ),
+		'shipping'  => array( 'name' => 'Aries Shipping Agency', 'color' => '#3289a8', 'logo' => 'aries-shipping-agency.svg', 'back' => 'back-shipping.png' ),
+		'interlink' => array( 'name' => 'Aries Interlink', 'color' => '#26a8da', 'logo' => 'aries-interlink.svg', 'back' => 'back-interlink.png' ),
+		'logistics' => array( 'name' => 'Aries Logistics', 'color' => '#40989c', 'logo' => 'aries-logistics.svg', 'back' => 'back-logistics.png' ),
+	);
+}
+
+/** The fields of a person, stored as post meta _igc_<key>. */
+function imagient_cards_fields() {
+	return array(
+		'first'    => 'First name',
+		'last'     => 'Last name',
+		'title'    => 'Job title',
+		'company'  => 'Company',
+		'phone'    => 'Mobile phone',
+		'phone2'   => 'Second phone (optional)',
+		'email'    => 'Email',
+		'email2'   => 'Office email (optional)',
+		'address'  => 'Address',
+		'website'  => 'Website',
+		'linkedin' => 'LinkedIn profile URL (optional)',
+		'code'     => 'Short code (in the link and the QR)',
+		'active'   => 'Active',
+	);
+}
+
+/** One person as an array, or null. */
+function imagient_cards_get( $post ) {
+	$post = get_post( $post );
+	if ( ! $post || 'ig_card' !== $post->post_type ) {
+		return null;
+	}
+	$p = array( 'id' => $post->ID, 'status' => $post->post_status );
+	foreach ( array_keys( imagient_cards_fields() ) as $k ) {
+		$p[ $k ] = (string) get_post_meta( $post->ID, '_igc_' . $k, true );
+	}
+	$companies    = imagient_cards_companies();
+	$p['company'] = isset( $companies[ $p['company'] ] ) ? $p['company'] : 'group';
+	$p['co']      = $companies[ $p['company'] ];
+	$p['name']    = trim( $p['first'] . ' ' . $p['last'] );
+	$p['website'] = $p['website'] ? $p['website'] : home_url( '/' );
+	$p['url']     = $p['code'] ? home_url( '/c/' . $p['code'] ) : '';
+	// the QR holds the link in capitals: a QR's "alphanumeric" mode, fewer and bigger dots for the same size
+	$p['qr']      = $p['code'] ? strtoupper( home_url( '/C/' . $p['code'] ) ) : '';
+	$p['photo']   = get_the_post_thumbnail_url( $post->ID, 'medium' );
+	return $p;
+}
+
+/** The person with this code (any case), published and active, or null. */
+function imagient_cards_find( $code ) {
+	$code = strtoupper( preg_replace( '/[^A-Za-z0-9\-]/', '', (string) $code ) );
+	if ( '' === $code ) {
+		return null;
+	}
+	$q = get_posts( array( 'post_type' => 'ig_card', 'post_status' => 'publish', 'numberposts' => 1, 'meta_key' => '_igc_code', 'meta_value' => $code, 'fields' => 'ids' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	return $q ? imagient_cards_get( $q[0] ) : null;
+}
+
+add_action( 'init', function () {
+	register_post_type( 'ig_card', array(
+		'labels'              => array(
+			'name'          => 'Business cards',
+			'singular_name' => 'Business card',
+			'add_new'       => 'Add person',
+			'add_new_item'  => 'Add person',
+			'edit_item'     => 'Edit person',
+			'all_items'     => 'All people',
+			'search_items'  => 'Search people',
+			'not_found'     => 'No people yet',
+			'menu_name'     => 'Business cards',
+		),
+		'public'              => false,
+		'publicly_queryable'  => false,
+		'exclude_from_search' => true,
+		'show_ui'             => true,
+		'show_in_menu'        => true,
+		'show_in_rest'        => false,
+		'menu_position'       => 26,
+		'menu_icon'           => 'dashicons-id',
+		'supports'            => array( 'thumbnail' ),
+		'rewrite'             => false,
+	) );
+	// /c/CODE (the page) and /c/CODE.vcf (the contact file); the QR's capitals land here too
+	add_rewrite_rule( '^[cC]/([A-Za-z0-9\-]{1,24})\.vcf$', 'index.php?igc=$matches[1]&igc_vcf=1', 'top' );
+	add_rewrite_rule( '^[cC]/([A-Za-z0-9\-]{1,24})/?$', 'index.php?igc=$matches[1]', 'top' );
+} );
+
+add_filter( 'query_vars', function ( $v ) {
+	$v[] = 'igc';
+	$v[] = 'igc_vcf';
+	return $v;
+} );
+
+register_activation_hook( __FILE__, function () {
+	do_action( 'init' );
+	flush_rewrite_rules();
+} );
+register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
+
+// the rules are flushed once more when the plugin's version changes (an update by Imagient Deploy runs no activation)
+add_action( 'init', function () {
+	if ( get_option( 'imagient_cards_rules' ) !== IMAGIENT_CARDS_VERSION ) {
+		flush_rewrite_rules();
+		update_option( 'imagient_cards_rules', IMAGIENT_CARDS_VERSION );
+	}
+}, 99 );
+
+require IMAGIENT_CARDS_DIR . 'inc/front.php';
+if ( is_admin() ) {
+	require IMAGIENT_CARDS_DIR . 'inc/admin.php';
+}
+require IMAGIENT_CARDS_DIR . 'inc/print.php';

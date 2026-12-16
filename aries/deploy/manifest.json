@@ -210,6 +210,26 @@
    "files": {
     "imagient-deploy.php": "a03b850351516c7b2f15eaf553f60bca4679de3652cce8d7f2333050ca21138d"
    }
+  },
+  "imagient-cards": {
+   "type": "plugin",
+   "src": "aries/wordpress/imagient-cards",
+   "files": {
+    "assets/backs/back-group.png": "29dfcd6fcbc506722f5b2813828f1242a6709a978d0d8f1ac10cef76bbb0c626",
+    "assets/backs/back-interlink.png": "6bd681fdaf75f743907ed5b905942d03ad037b4fd9c75957f84476864d25acfb",
+    "assets/backs/back-logistics.png": "14398883d09b1f209b0fff9b4a199c581bd796aad3748d205a0f6065eaeb4f7a",
+    "assets/backs/back-shipping.png": "511b4ae6ad09ff8a4c4ad5bdce40d2fcafed5c39317c7d184dd2363988cee014",
+    "assets/cards.js": "82768d5ddea62bac96cec4c5cde7b41714ceca2935c2e85e31e6431cb422b179",
+    "assets/logos/aries-group.svg": "22654c93f9abd0137422461ef57503bef00a773dcf13520dc5fe9935a7ffc7ea",
+    "assets/logos/aries-interlink.svg": "4d8e0046fa082ac11168ed713d44fd86826b7638233f25abfe571cae03b3aed7",
+    "assets/logos/aries-logistics.svg": "cedcb07e54147ff10f5aa8bbae2e2f28e8230e8393322df6ef4054af64b8bd7c",
+    "assets/logos/aries-shipping-agency.svg": "e7695e2748399774f5a89e39659f5572ad879974c917152b7ef2b073b170d85b",
+    "assets/vendor/qrcode.js": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780",
+    "imagient-cards.php": "6b7215dfcd2743da8c2eaf86e600e47d1808bf1635091df146bfead9f0d5bcd4",
+    "inc/admin.php": "33428ca67e35194768a1e0099d8663e4021f87bda139f5325873cba0716adcf5",
+    "inc/front.php": "e5dc133c3f82fcde4daf3296ecca38c7dfbcecef895877626d516e836119e8e7",
+    "inc/print.php": "abf5a9ce02193bcb8f05f3146699311fe8ca68dfb1d9ac3190bad0423aa4f9a6"
+   }
   }
  }
 }
