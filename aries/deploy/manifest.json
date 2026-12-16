@@ -215,24 +215,25 @@
    "type": "plugin",
    "src": "aries/wordpress/imagient-cards",
    "files": {
-    "assets/backs/back-group.png": "29dfcd6fcbc506722f5b2813828f1242a6709a978d0d8f1ac10cef76bbb0c626",
-    "assets/backs/back-interlink.png": "6bd681fdaf75f743907ed5b905942d03ad037b4fd9c75957f84476864d25acfb",
-    "assets/backs/back-logistics.png": "14398883d09b1f209b0fff9b4a199c581bd796aad3748d205a0f6065eaeb4f7a",
-    "assets/backs/back-shipping.png": "511b4ae6ad09ff8a4c4ad5bdce40d2fcafed5c39317c7d184dd2363988cee014",
+    "assets/backs/back-group.png": "566ba135b06d52b690911c2eada94fa3ac6829168a874b6b1a8df0b6d901c387",
+    "assets/backs/back-interlink.png": "0acdd90f591aa72c3fe92dd475e01e9341166ec7b5aa9629aae69b45875ea398",
+    "assets/backs/back-logistics.png": "a3628761d2bb28de7cae2dab538aa9d924b3a90c69ea7e157da8ad9796aeff7b",
+    "assets/backs/back-shipping.png": "bf12fac52f09bd28aa9a1e91b19cb0fdfcc0efe9e9976a0a0ca19db9c1cf6e0b",
     "assets/cards.js": "82768d5ddea62bac96cec4c5cde7b41714ceca2935c2e85e31e6431cb422b179",
     "assets/logos/aries-group.svg": "50c8b1a67e82c1b043d31663be305f4b474300a4422df4f51f095352d81b784f",
     "assets/logos/aries-interlink.svg": "296254ad34c6cfd0220dc956ae4ed4078212421c0d0a91d90b4317650001d17c",
     "assets/logos/aries-logistics.svg": "0b552c95449c8fd30b9ac02d93faac5d3adbe59634afdf1f880096b78769d265",
     "assets/logos/aries-shipping-agency.svg": "429de2d80e6c606add5008d665bbf32b11cd6f6e1e1e73e4d3a0ab2eea5e20bb",
+    "assets/print-pdf.js": "5ad7f63dc46b95188fbbdb53c97e37e7e1ba5babaef04e069002fdc95340a880",
     "assets/ribbons/group.svg": "2228764d14b72caf06e61caa8794f594853790ce1cfad6fd27e8770be03ad37d",
     "assets/ribbons/interlink.svg": "96d54907ad32122d6a92b9fb534e010d0ee93b212006371b3234703a58d20044",
     "assets/ribbons/logistics.svg": "1a2411fba43ac813c7d10818e839d3090a9bf9d44a2c6c52c2938cb282945154",
     "assets/ribbons/shipping.svg": "12e6a1db802f7d91233ae03d6790ef2d81873b4bd7cbc756acd8052de2be86e2",
     "assets/vendor/qrcode.js": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780",
-    "imagient-cards.php": "f35fca53641e4e8783529b2dc622ac18f00cb6bff40a87cbfa930079088a637e",
-    "inc/admin.php": "c4faa73b0680e0be53411ddcb5fbc5b7fd5fbdcef4301aa678e99ff516d8913a",
+    "imagient-cards.php": "523b357c2e45c3e7fb9d8e601a5ed1ef7801372f1d197d1b7a8884ef1a807d16",
+    "inc/admin.php": "738c35baa228d95406193cee585ebf99e15f3c4d87df9ea3dc8bb90cacd8f02c",
     "inc/front.php": "5fc55065f68d85145ba99b423c2c9bf6a3f261ffa68af551bb3b76fb076504aa",
-    "inc/print.php": "105ec1ebd6fd35c20419e08329eb7c9bd0861cecab53ffafcb16c54dffa6b57a"
+    "inc/print.php": "25ecd2f6f2cc4a57c65e4ec9cd2f074812f5e7046341b55e627b4c386338b8b2"
    }
   }
  }

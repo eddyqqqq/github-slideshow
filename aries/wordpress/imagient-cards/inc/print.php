@@ -16,11 +16,11 @@ add_action( 'admin_post_igc_print', function () {
 		wp_die( 'This person has no card yet: publish them first.' );
 	}
 	$mm = isset( $_GET['qr'] ) && '10' === $_GET['qr'] ? 10 : 12;
-	imagient_cards_print_page( $p, $mm );
+	imagient_cards_print_page( $p, $mm, ! empty( $_GET['download'] ) );
 	exit;
 } );
 
-function imagient_cards_print_page( $p, $mm ) {
+function imagient_cards_print_page( $p, $mm, $download = false ) {
 	$font  = function ( $w ) {
 		return esc_url( get_theme_file_uri( 'assets/fonts/area-' . $w . '.woff2' ) );
 	};
@@ -47,7 +47,7 @@ function imagient_cards_print_page( $p, $mm ) {
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:Area,sans-serif;color:#111;background:#e9edf2}
 .bar{font:14px/1.5 system-ui,sans-serif;background:#fff;padding:14px 20px;border-bottom:1px solid #d7dde5;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.bar button{font:inherit;background:#135eac;color:#fff;border:0;border-radius:6px;padding:8px 16px;cursor:pointer}
+.bar button{font:inherit;background:#135eac;color:#fff;border:1px solid #135eac;border-radius:6px;padding:8px 16px;cursor:pointer}.bar button.alt{background:#fff;color:#135eac}.bar button:disabled{opacity:.6;cursor:wait}.bar small{color:#56657a;flex-basis:100%}
 .pages{display:flex;flex-wrap:wrap;gap:24px;padding:24px}
 .pg{position:relative;width:90mm;height:55mm;overflow:hidden;background:#fff;break-inside:avoid}
 .logo{position:absolute;left:<?php echo $u( 860 ); ?>;top:<?php echo $u( 96 ); ?>}.logo svg{display:block;width:<?php echo $u( 107 ); ?>;height:auto}.logo .s{fill:#005DAC}.logo .t{fill:#000}
@@ -61,10 +61,11 @@ body{font-family:Area,sans-serif;color:#111;background:#e9edf2}
 @media print{body{background:none}.bar{display:none}.pages{display:block;padding:0}.pg{break-after:page}}
 </style>
 </head>
-<body>
+<body data-back="<?php echo esc_url( $back ); ?>">
 <div class="bar"><strong><?php echo esc_html( $p['name'] ); ?></strong> · QR <?php echo (int) $mm; ?> mm · 90 × 55 mm, front and back
-	<button type="button" onclick="print()">Save as PDF / Print</button>
-	<span>In the print window: Destination <b>Save as PDF</b>, Margins <b>None</b>, <b>Background graphics</b> on.</span></div>
+	<button type="button" onclick="igcPrintPdf(this)">Download PDF for the print shop</button>
+	<button type="button" class="alt" onclick="print()">Print here</button>
+	<small>The PDF is ready to send: 96 × 61 mm pages (the 90 × 55 mm card with 3 mm bleed on each side, trim box set), front and back. "Print here" is for an office printer, at 90 × 55 mm.</small></div>
 <div class="pages">
 	<div class="pg">
 		<div class="logo"><?php echo imagient_cards_logo( $p['co']['logo'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- our own logo file ?></div>
@@ -76,6 +77,7 @@ body{font-family:Area,sans-serif;color:#111;background:#e9edf2}
 </div>
 <script src="<?php echo esc_url( IMAGIENT_CARDS_URL . 'assets/vendor/qrcode.js' ); ?>"></script>
 <script src="<?php echo esc_url( IMAGIENT_CARDS_URL . 'assets/cards.js?v=' . IMAGIENT_CARDS_VERSION . '.' . filemtime( IMAGIENT_CARDS_DIR . 'assets/cards.js' ) ); ?>"></script>
+<script src="<?php echo esc_url( IMAGIENT_CARDS_URL . 'assets/print-pdf.js?v=' . IMAGIENT_CARDS_VERSION . '.' . filemtime( IMAGIENT_CARDS_DIR . 'assets/print-pdf.js' ) ); ?>"></script>
 <script>
 // a long name or line is made smaller to fit, never cut
 document.fonts.ready.then(function () {
@@ -83,6 +85,7 @@ document.fonts.ready.then(function () {
 	var nm = document.getElementById('nm'); fit(nm, nm.parentNode.clientWidth);
 	var ct = document.getElementById('ct'), max = ct.clientWidth;
 	ct.querySelectorAll('li').forEach(function (li) { fit(li, max); });
+	<?php if ( $download ) : ?>igcPrintPdf(document.querySelector('.bar button'));<?php endif; ?>
 });
 </script>
 </body>
