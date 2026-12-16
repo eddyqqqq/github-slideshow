@@ -190,9 +190,8 @@ def main():
         os.makedirs(os.path.join(plugin, 'assets', 'logos'), exist_ok=True)
         with open(os.path.join(plugin, 'assets', 'logos', f), 'w') as out:
             out.write(svg)
-        # the business cards plugin draws them as they are
-        os.makedirs(os.path.join(cards, 'assets', 'logos'), exist_ok=True)
-        copy(os.path.join(ROOT, 'design', 'logos', f), os.path.join(cards, 'assets', 'logos', f))
+        # the business cards plugin too (the printed card shows the company's logo in colour)
+        copy(os.path.join(plugin, 'assets', 'logos', f), os.path.join(cards, 'assets', 'logos', f))
     fonts = os.path.join(ROOT, 'fonts')
     if os.path.isdir(fonts):
         for f in os.listdir(fonts):

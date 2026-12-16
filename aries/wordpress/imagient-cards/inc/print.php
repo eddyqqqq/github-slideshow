@@ -50,7 +50,7 @@ body{font-family:Area,sans-serif;color:#111;background:#e9edf2}
 .bar button{font:inherit;background:#135eac;color:#fff;border:0;border-radius:6px;padding:8px 16px;cursor:pointer}
 .pages{display:flex;flex-wrap:wrap;gap:24px;padding:24px}
 .pg{position:relative;width:90mm;height:55mm;overflow:hidden;background:#fff;break-inside:avoid}
-.logo{position:absolute;left:<?php echo $u( 860 ); ?>;top:<?php echo $u( 96 ); ?>}.logo svg{display:block;width:<?php echo $u( 107 ); ?>;height:<?php echo $u( 188 ); ?>}
+.logo{position:absolute;left:<?php echo $u( 860 ); ?>;top:<?php echo $u( 96 ); ?>}.logo svg{display:block;width:<?php echo $u( 107 ); ?>;height:auto}.logo .s{fill:#005DAC}.logo .t{fill:#000}
 .who{position:absolute;left:<?php echo $u( 97 ); ?>;top:<?php echo $u( 176 ); ?>;width:<?php echo $u( 740 ); ?>}
 .nm{font-size:<?php echo $u( 55 ); ?>;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}.tt{font-size:<?php echo $u( 29 ); ?>;margin-top:<?php echo $u( 12 ); ?>}
 .ct{position:absolute;left:<?php echo $u( 97 ); ?>;bottom:<?php echo $u( 84 ); ?>;width:<?php echo $u( $qx - 97 - 24 ); ?>;list-style:none;font-size:<?php echo $u( 29 ); ?>;line-height:<?php echo $u( 50 ); ?>}
@@ -67,7 +67,7 @@ body{font-family:Area,sans-serif;color:#111;background:#e9edf2}
 	<span>In the print window: Destination <b>Save as PDF</b>, Margins <b>None</b>, <b>Background graphics</b> on.</span></div>
 <div class="pages">
 	<div class="pg">
-		<div class="logo"><?php echo imagient_cards_logo( 'aries-group.svg' ); // phpcs:ignore WordPress.Security.EscapeOutput -- our own logo file ?></div>
+		<div class="logo"><?php echo imagient_cards_logo( $p['co']['logo'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- our own logo file ?></div>
 		<div class="who"><div class="nm" id="nm"><?php echo esc_html( $p['name'] ); ?></div><?php if ( $p['title'] ) : ?><div class="tt"><?php echo esc_html( $p['title'] ); ?></div><?php endif; ?></div>
 		<ul class="ct" id="ct"><?php foreach ( $lines as $l ) : ?><li><i></i><?php echo esc_html( $l ); ?></li><?php endforeach; ?></ul>
 		<div class="qr" id="igc-qr" data-qr="<?php echo esc_attr( $p['qr'] ); ?>" data-color="#135eac"></div>
