@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Imagient Cards
- * Description: Digital business cards for the Aries people: each person gets a page at /c/CODE that a QR code on their printed card opens, with a "Save contact" button (vCard). From wp-admin: add or edit people, download their QR code and a print-ready card (90 × 55 mm, front and back).
- * Version: 1.0.3
+ * Description: Digital business cards for the Aries people: each person gets a page at /business-card/name-surname that a QR code on their printed card opens (through a short link, /c/CODE), with a "Save contact" button (vCard). From wp-admin: add or edit people, download their QR code and a print-ready card (90 × 55 mm, front and back).
+ * Version: 1.1.0
  * Author: Imagient
  * Author URI: https://imagient.ro
  * Requires at least: 6.5
@@ -13,17 +13,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IMAGIENT_CARDS_VERSION', '1.0.3' );
+define( 'IMAGIENT_CARDS_VERSION', '1.1.0' );
 define( 'IMAGIENT_CARDS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IMAGIENT_CARDS_URL', plugin_dir_url( __FILE__ ) );
 
-/** The four companies: name, colour of the page and the QR, logo file, back of the printed card. */
+/** The four companies: name, colour of the page, logo file, back of the printed card, their page on the site (the logo's link). */
 function imagient_cards_companies() {
 	return array(
-		'group'     => array( 'name' => 'Aries Group', 'color' => '#135eac', 'logo' => 'aries-group.svg', 'back' => 'back-group.png' ),
-		'shipping'  => array( 'name' => 'Aries Shipping Agency', 'color' => '#3289a8', 'logo' => 'aries-shipping-agency.svg', 'back' => 'back-shipping.png' ),
-		'interlink' => array( 'name' => 'Aries Interlink', 'color' => '#26a8da', 'logo' => 'aries-interlink.svg', 'back' => 'back-interlink.png' ),
-		'logistics' => array( 'name' => 'Aries Logistics', 'color' => '#40989c', 'logo' => 'aries-logistics.svg', 'back' => 'back-logistics.png' ),
+		'group'     => array( 'name' => 'Aries Group', 'color' => '#135eac', 'logo' => 'aries-group.svg', 'back' => 'back-group.png', 'page' => '' ),
+		'shipping'  => array( 'name' => 'Aries Shipping Agency', 'color' => '#3289a8', 'logo' => 'aries-shipping-agency.svg', 'back' => 'back-shipping.png', 'page' => 'aries-shipping-agency' ),
+		'interlink' => array( 'name' => 'Aries Interlink', 'color' => '#26a8da', 'logo' => 'aries-interlink.svg', 'back' => 'back-interlink.png', 'page' => 'aries-interlink' ),
+		'logistics' => array( 'name' => 'Aries Logistics', 'color' => '#40989c', 'logo' => 'aries-logistics.svg', 'back' => 'back-logistics.png', 'page' => 'aries-logistics' ),
 	);
 }
 
@@ -41,7 +41,7 @@ function imagient_cards_fields() {
 		'address'  => 'Address',
 		'website'  => 'Website',
 		'linkedin' => 'LinkedIn profile URL (optional)',
-		'code'     => 'Short code (in the link and the QR)',
+		'code'     => 'Short code (in the QR code)',
 		'active'   => 'Active',
 	);
 }
@@ -61,13 +61,26 @@ function imagient_cards_get( $post ) {
 	$p['co']      = $companies[ $p['company'] ];
 	$p['name']    = trim( $p['first'] . ' ' . $p['last'] );
 	$p['website'] = $p['website'] ? $p['website'] : home_url( '/' );
-	$p['url']     = $p['code'] ? home_url( '/c/' . $p['code'] ) : '';
-	// the QR holds the link in capitals: a QR's "alphanumeric" mode, fewer and bigger dots for the same size
+	$p['slug']    = 'publish' === $post->post_status ? $post->post_name : '';
+	// the person's link, with their name; the QR holds a short one to it (/C/CODE), in capitals: a QR's
+	// "alphanumeric" mode, fewer and bigger dots for the same size
+	$p['url']     = $p['slug'] ? home_url( '/business-card/' . $p['slug'] ) : '';
+	$p['vcf']     = $p['slug'] ? home_url( '/business-card/' . $p['slug'] . '.vcf' ) : '';
 	$p['qr']      = $p['code'] ? strtoupper( home_url( '/C/' . $p['code'] ) ) : '';
 	return $p;
 }
 
-/** The person with this code (any case), published and active, or null. */
+/** The published person with this link name, or null. */
+function imagient_cards_find_slug( $slug ) {
+	$slug = sanitize_title( (string) $slug );
+	if ( '' === $slug ) {
+		return null;
+	}
+	$q = get_posts( array( 'post_type' => 'ig_card', 'post_status' => 'publish', 'numberposts' => 1, 'name' => $slug, 'fields' => 'ids' ) );
+	return $q ? imagient_cards_get( $q[0] ) : null;
+}
+
+/** The person with this code (any case), published, or null. */
 function imagient_cards_find( $code ) {
 	$code = strtoupper( preg_replace( '/[^A-Za-z0-9\-]/', '', (string) $code ) );
 	if ( '' === $code ) {
@@ -101,7 +114,10 @@ add_action( 'init', function () {
 		'supports'            => false,
 		'rewrite'             => false,
 	) );
-	// /c/CODE (the page) and /c/CODE.vcf (the contact file); the QR's capitals land here too
+	// /business-card/name-surname (the page) and its .vcf (the contact file)
+	add_rewrite_rule( '^business-card/([a-z0-9\-]+)\.vcf$', 'index.php?igc_slug=$matches[1]&igc_vcf=1', 'top' );
+	add_rewrite_rule( '^business-card/([a-z0-9\-]+)/?$', 'index.php?igc_slug=$matches[1]', 'top' );
+	// /c/CODE, the QR's short link (its capitals land here too), sends on to the page; /c/CODE.vcf still works
 	add_rewrite_rule( '^[cC]/([A-Za-z0-9\-]{1,24})\.vcf$', 'index.php?igc=$matches[1]&igc_vcf=1', 'top' );
 	add_rewrite_rule( '^[cC]/([A-Za-z0-9\-]{1,24})/?$', 'index.php?igc=$matches[1]', 'top' );
 } );
@@ -109,6 +125,7 @@ add_action( 'init', function () {
 add_filter( 'query_vars', function ( $v ) {
 	$v[] = 'igc';
 	$v[] = 'igc_vcf';
+	$v[] = 'igc_slug';
 	return $v;
 } );
 

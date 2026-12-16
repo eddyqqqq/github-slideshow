@@ -229,9 +229,9 @@
     "assets/ribbons/logistics.svg": "1a2411fba43ac813c7d10818e839d3090a9bf9d44a2c6c52c2938cb282945154",
     "assets/ribbons/shipping.svg": "12e6a1db802f7d91233ae03d6790ef2d81873b4bd7cbc756acd8052de2be86e2",
     "assets/vendor/qrcode.js": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780",
-    "imagient-cards.php": "42b095d97178cda40d8e788db18d96c60418836f191156d2315c415ea5166def",
-    "inc/admin.php": "24a9bd25d25886177c503cdcb2d81ed4d6865289be93f35871ecd39200e37f8d",
-    "inc/front.php": "99e8e2eb94556918d16275e8127a98a301425157dc79d6395e64832b9a7be6a0",
+    "imagient-cards.php": "a7028f3b2805c3f9d0a68998034b9ab94cbfad7f21850c323fae2b3bcc4cd330",
+    "inc/admin.php": "c4faa73b0680e0be53411ddcb5fbc5b7fd5fbdcef4301aa678e99ff516d8913a",
+    "inc/front.php": "ddcdc21690afae733c97c07e8f356a664417e765540943dc4bbd383692e2fb06",
     "inc/print.php": "105ec1ebd6fd35c20419e08329eb7c9bd0861cecab53ffafcb16c54dffa6b57a"
    }
   }

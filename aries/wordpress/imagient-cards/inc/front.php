@@ -52,11 +52,12 @@ function imagient_cards_vcard( $p ) {
 
 // served before WordPress looks for a template (and before its canonical redirect)
 add_action( 'template_redirect', function () {
-	$code = get_query_var( 'igc' );
-	if ( '' === $code || null === $code ) {
+	$code = (string) get_query_var( 'igc' );
+	$slug = (string) get_query_var( 'igc_slug' );
+	if ( '' === $code && '' === $slug ) {
 		return;
 	}
-	$p = imagient_cards_find( $code );
+	$p = '' !== $slug ? imagient_cards_find_slug( $slug ) : imagient_cards_find( $code );
 	if ( ! $p || '1' !== $p['active'] ) {
 		// a card no longer in use (someone who left): the company's contact page
 		$contact = get_page_by_path( 'contact' );
@@ -66,6 +67,11 @@ add_action( 'template_redirect', function () {
 	do_action( 'litespeed_control_set_nocache', 'imagient card' );
 	nocache_headers();
 	header( 'X-Robots-Tag: noindex, nofollow' );
+	// the QR's short link: on to the page with the person's name (302: the name, and so the link, can change)
+	if ( '' === $slug && ! get_query_var( 'igc_vcf' ) ) {
+		wp_safe_redirect( $p['url'], 302 );
+		exit;
+	}
 	if ( get_query_var( 'igc_vcf' ) ) {
 		$file = sanitize_title( $p['name'] ) ? sanitize_title( $p['name'] ) : 'contact';
 		header( 'Content-Type: text/vcard; charset=utf-8' );
@@ -103,7 +109,10 @@ function imagient_cards_page( $p ) {
 	$i     = function ( $k ) use ( $ic ) {
 		return '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="' . $ic[ $k ] . '"/></svg>';
 	};
-	$vcf   = home_url( '/c/' . $p['code'] . '.vcf' );
+	$vcf   = $p['vcf'];
+	// the logo opens the company's page on the site (the Group's: the home page)
+	$cpage = $p['co']['page'] ? get_page_by_path( $p['co']['page'] ) : null;
+	$home  = $cpage ? get_permalink( $cpage ) : home_url( '/' );
 	?><!doctype html>
 <html lang="en">
 <head>
@@ -122,10 +131,17 @@ body{font-family:Area,system-ui,sans-serif;background:#f3f6f9;color:#0f1b2a;-web
 a{color:inherit;text-decoration:none}
 .top{position:relative;background:var(--c);height:clamp(300px,64vw,340px);overflow:hidden}
 .in{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:34px 28px 0}
-.top .lg{width:54px;height:auto;display:block}
+.top .lg{width:54px;height:auto;display:block}.lk{display:inline-block}
 .wrap{position:relative;max-width:480px;margin:0 auto;padding-bottom:28px}
 .top .lg-group path[fill="#005DAC"]{fill:#fff}.top .lg-group path[fill="white"]{fill:var(--c)}.top .lg-group path:not([fill]),.top .lg-group path[fill="black"]{fill:#fff}
 .band{position:absolute;left:0;bottom:84px;width:100%;height:clamp(84px,24vw,170px)}
+/* the ribbon comes in from the left, with a soft front, as on the site's home page; then the card */
+.band{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 60%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;animation:igc-in 1.8s cubic-bezier(.3,.6,.2,1) .15s forwards}
+@keyframes igc-in{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.top .lg{animation:igc-up .7s ease-out both}
+.card{animation:igc-up .7s cubic-bezier(.2,.7,.2,1) .35s both}.list{animation:igc-up .7s cubic-bezier(.2,.7,.2,1) .5s both}.ft{animation:igc-up .7s ease-out .65s both}
+@keyframes igc-up{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){.band,.top .lg,.card,.list,.ft{animation:none;-webkit-mask-position:0 0;mask-position:0 0}}
 .card{position:relative;margin:-70px 16px 0;background:#fff;border-radius:18px;padding:24px 22px 22px;box-shadow:0 10px 30px rgba(15,40,70,.12);z-index:3}
 h1{font-weight:400;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spacing:-.3px;overflow-wrap:anywhere}
 .tt{color:#56657a;font-size:16px;margin-top:6px}.co{color:var(--c);font-size:15px;font-weight:600;margin-top:4px}
@@ -141,7 +157,7 @@ h1{font-weight:400;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spaci
 </head>
 <body>
 <div class="top">
-	<div class="in"><?php echo imagient_cards_logo( $p['co']['logo'], 'lg' . ( 'group' === $p['company'] ? ' lg-group' : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- our own logo file ?></div>
+	<div class="in"><a class="lk" href="<?php echo esc_url( $home ); ?>" aria-label="<?php echo esc_attr( $p['co']['name'] ); ?>"><?php echo imagient_cards_logo( $p['co']['logo'], 'lg' . ( 'group' === $p['company'] ? ' lg-group' : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- our own logo file ?></a></div>
 	<?php echo $rib; // phpcs:ignore WordPress.Security.EscapeOutput -- our own file ?>
 </div>
 <div class="wrap">
