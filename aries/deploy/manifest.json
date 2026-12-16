@@ -224,10 +224,14 @@
     "assets/logos/aries-interlink.svg": "296254ad34c6cfd0220dc956ae4ed4078212421c0d0a91d90b4317650001d17c",
     "assets/logos/aries-logistics.svg": "0b552c95449c8fd30b9ac02d93faac5d3adbe59634afdf1f880096b78769d265",
     "assets/logos/aries-shipping-agency.svg": "429de2d80e6c606add5008d665bbf32b11cd6f6e1e1e73e4d3a0ab2eea5e20bb",
+    "assets/ribbons/group.svg": "2228764d14b72caf06e61caa8794f594853790ce1cfad6fd27e8770be03ad37d",
+    "assets/ribbons/interlink.svg": "96d54907ad32122d6a92b9fb534e010d0ee93b212006371b3234703a58d20044",
+    "assets/ribbons/logistics.svg": "1a2411fba43ac813c7d10818e839d3090a9bf9d44a2c6c52c2938cb282945154",
+    "assets/ribbons/shipping.svg": "12e6a1db802f7d91233ae03d6790ef2d81873b4bd7cbc756acd8052de2be86e2",
     "assets/vendor/qrcode.js": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780",
-    "imagient-cards.php": "0310c5f25e71513e2854391363b0f5e73abc012672528c9441af33858e3207a8",
-    "inc/admin.php": "33428ca67e35194768a1e0099d8663e4021f87bda139f5325873cba0716adcf5",
-    "inc/front.php": "c5535b963c09a528bea03576462895edabd87bc97b317172714a2df13590e86b",
+    "imagient-cards.php": "42b095d97178cda40d8e788db18d96c60418836f191156d2315c415ea5166def",
+    "inc/admin.php": "24a9bd25d25886177c503cdcb2d81ed4d6865289be93f35871ecd39200e37f8d",
+    "inc/front.php": "99e8e2eb94556918d16275e8127a98a301425157dc79d6395e64832b9a7be6a0",
     "inc/print.php": "105ec1ebd6fd35c20419e08329eb7c9bd0861cecab53ffafcb16c54dffa6b57a"
    }
   }

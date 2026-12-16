@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Imagient Cards
  * Description: Digital business cards for the Aries people: each person gets a page at /c/CODE that a QR code on their printed card opens, with a "Save contact" button (vCard). From wp-admin: add or edit people, download their QR code and a print-ready card (90 × 55 mm, front and back).
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: Imagient
  * Author URI: https://imagient.ro
  * Requires at least: 6.5
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IMAGIENT_CARDS_VERSION', '1.0.2' );
+define( 'IMAGIENT_CARDS_VERSION', '1.0.3' );
 define( 'IMAGIENT_CARDS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IMAGIENT_CARDS_URL', plugin_dir_url( __FILE__ ) );
 
@@ -64,7 +64,6 @@ function imagient_cards_get( $post ) {
 	$p['url']     = $p['code'] ? home_url( '/c/' . $p['code'] ) : '';
 	// the QR holds the link in capitals: a QR's "alphanumeric" mode, fewer and bigger dots for the same size
 	$p['qr']      = $p['code'] ? strtoupper( home_url( '/C/' . $p['code'] ) ) : '';
-	$p['photo']   = get_the_post_thumbnail_url( $post->ID, 'medium' );
 	return $p;
 }
 
@@ -99,7 +98,7 @@ add_action( 'init', function () {
 		'show_in_rest'        => false,
 		'menu_position'       => 26,
 		'menu_icon'           => 'dashicons-id',
-		'supports'            => array( 'thumbnail' ),
+		'supports'            => false,
 		'rewrite'             => false,
 	) );
 	// /c/CODE (the page) and /c/CODE.vcf (the contact file); the QR's capitals land here too

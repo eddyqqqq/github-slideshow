@@ -84,20 +84,14 @@ function imagient_cards_page( $p ) {
 	$font  = function ( $w ) {
 		return esc_url( get_theme_file_uri( 'assets/fonts/area-' . $w . '.woff2' ) );
 	};
-	$parts = preg_split( '/\s+/', $p['name'] );
-	$init  = strtoupper( mb_substr( $parts[0] ?? '', 0, 1 ) . mb_substr( end( $parts ) ?: '', 0, 1 ) );
 	$tel   = function ( $s ) {
 		return 'tel:' . preg_replace( '/[^0-9+]/', '', $s );
 	};
 	$map   = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $p['address'] );
-	// the band's line, after the shape on the back of each company's card
-	$lines = array(
-		'group'     => 'M0 70 C110 120 200 120 290 50 L400 90',
-		'shipping'  => 'M0 40 C120 120 220 -10 400 50',
-		'interlink' => 'M0 80 L110 40 L270 100 L400 50',
-		'logistics' => 'M0 100 L200 40 L400 100',
-	);
-	$d     = $lines[ $p['company'] ];
+	// the company's ribbon, as on the site (assets/ribbons, made by the build from the site's shapes)
+	$rib   = IMAGIENT_CARDS_DIR . 'assets/ribbons/' . $p['company'] . '.svg';
+	$rib   = is_readable( $rib ) ? file_get_contents( $rib ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$rib   = preg_replace( '/<svg\b/', '<svg class="band" aria-hidden="true"', $rib, 1 );
 	$ic    = array(
 		'call' => 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',
 		'mail' => 'M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z',
@@ -126,15 +120,14 @@ function imagient_cards_page( $p ) {
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Area,system-ui,sans-serif;background:#f3f6f9;color:#0f1b2a;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:480px;margin:0 auto;padding-bottom:28px}
-.top{position:relative;background:var(--c);height:300px;overflow:hidden;padding:44px 28px}
-.top .lg{position:relative;z-index:2;width:62px;height:auto;display:block}
+.top{position:relative;background:var(--c);height:clamp(300px,64vw,340px);overflow:hidden}
+.in{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:34px 28px 0}
+.top .lg{width:54px;height:auto;display:block}
+.wrap{position:relative;max-width:480px;margin:0 auto;padding-bottom:28px}
 .top .lg-group path[fill="#005DAC"]{fill:#fff}.top .lg-group path[fill="white"]{fill:var(--c)}.top .lg-group path:not([fill]),.top .lg-group path[fill="black"]{fill:#fff}
-.band{position:absolute;left:-10px;right:-10px;bottom:20px;height:150px}
-.card{position:relative;margin:-70px 16px 0;background:#fff;border-radius:18px;padding:26px 22px 22px;box-shadow:0 10px 30px rgba(15,40,70,.12);z-index:3}
-.av{width:84px;height:84px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:600;margin-top:-68px;border:4px solid #fff;overflow:hidden}
-.av img{width:100%;height:100%;object-fit:cover}
-h1{font-weight:400;font-size:30px;line-height:1.1;margin-top:14px;letter-spacing:-.3px}
+.band{position:absolute;left:0;bottom:84px;width:100%;height:clamp(84px,24vw,170px)}
+.card{position:relative;margin:-70px 16px 0;background:#fff;border-radius:18px;padding:24px 22px 22px;box-shadow:0 10px 30px rgba(15,40,70,.12);z-index:3}
+h1{font-weight:400;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spacing:-.3px;overflow-wrap:anywhere}
 .tt{color:#56657a;font-size:16px;margin-top:6px}.co{color:var(--c);font-size:15px;font-weight:600;margin-top:4px}
 .save{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:20px;background:var(--b);color:#fff;border-radius:12px;height:54px;font-size:18px;font-weight:600}
 .save:active{opacity:.85}
@@ -147,13 +140,12 @@ h1{font-weight:400;font-size:30px;line-height:1.1;margin-top:14px;letter-spacing
 </style>
 </head>
 <body>
+<div class="top">
+	<div class="in"><?php echo imagient_cards_logo( $p['co']['logo'], 'lg' . ( 'group' === $p['company'] ? ' lg-group' : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- our own logo file ?></div>
+	<?php echo $rib; // phpcs:ignore WordPress.Security.EscapeOutput -- our own file ?>
+</div>
 <div class="wrap">
-	<div class="top">
-		<?php echo imagient_cards_logo( $p['co']['logo'], 'lg' . ( 'group' === $p['company'] ? ' lg-group' : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- our own logo file ?>
-		<svg class="band" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs><path d="<?php echo esc_attr( $d ); ?>" fill="none" stroke="url(#g)" stroke-width="20"/><path d="<?php echo esc_attr( $d ); ?>" transform="translate(0 22)" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="12"/></svg>
-	</div>
 	<div class="card">
-		<div class="av"><?php echo $p['photo'] ? '<img src="' . esc_url( $p['photo'] ) . '" alt="">' : esc_html( $init ); ?></div>
 		<h1><?php echo esc_html( $p['name'] ); ?></h1>
 		<?php if ( $p['title'] ) : ?><div class="tt"><?php echo esc_html( $p['title'] ); ?></div><?php endif; ?>
 		<div class="co"><?php echo esc_html( $p['co']['name'] ); ?></div>

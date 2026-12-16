@@ -10,15 +10,6 @@ add_action( 'add_meta_boxes_ig_card', function () {
 	add_meta_box( 'igc-print', 'QR code and print', 'imagient_cards_box_print', 'ig_card', 'side', 'high' );
 } );
 
-// "Featured image" reads as the person's photo
-add_filter( 'admin_post_thumbnail_html', function ( $html, $post_id ) {
-	return 'ig_card' === get_post_type( $post_id ) ? '<p class="description">Photo on the person\'s page (optional, square works best). Without one, the page shows their initials.</p>' . $html : $html;
-}, 10, 2 );
-add_action( 'do_meta_boxes', function () {
-	remove_meta_box( 'postimagediv', 'ig_card', 'side' );
-	add_meta_box( 'postimagediv', 'Photo', 'post_thumbnail_meta_box', 'ig_card', 'side', 'low' );
-} );
-
 function imagient_cards_box_details( $post ) {
 	$p = imagient_cards_get( $post );
 	$is_new = 'auto-draft' === $post->post_status;

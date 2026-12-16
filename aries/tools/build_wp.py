@@ -177,6 +177,27 @@ def main():
     data = json.dumps(shapes, separators=(',', ':'))
     with open(os.path.join(plugin, 'assets', 'shapes.js'), 'w') as f:
         f.write('/* Aries shapes, from the design SVGs (tools/design_svg.py) — Imagient */\nwindow.ARIES_SHAPES=' + data + ';\n')
+    # the business cards' pages draw the company's ribbon as on the site, as a still SVG
+    rib = json.loads(data)['ribbons']
+    for company, key in (('group', 'group'), ('shipping', 'agencyT'), ('interlink', 'interlinkT'), ('logistics', 'logisticsT')):
+        r = rib[key]
+        y0 = min(r['up']['t']) - 2
+        y1 = max(r['lo']['b']) + 2
+        out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 %g %g %g" preserveAspectRatio="none"><defs>' % (y0, r['w'], y1 - y0)]
+        for gid, g in (('u', r['gu']), ('l', r['gl'])):
+            out.append('<linearGradient id="r%s" gradientUnits="userSpaceOnUse" x1="%g" y1="%g" x2="%g" y2="%g">' % ((gid,) + tuple(g['c'])))
+            out += ['<stop offset="%g" stop-color="#fff" stop-opacity="%g"/>' % (o, a) for o, a in g['s']]
+            out.append('</linearGradient>')
+        out.append('</defs>')
+        for band, gid in (('lo', 'l'), ('up', 'u')):
+            b = r[band]
+            top = ['%g %g' % (x, y) for x, y in zip(b['x'], b['t'])]
+            bot = ['%g %g' % (x, y) for x, y in zip(b['x'], b['b'])][::-1]
+            out.append('<path fill="url(#r%s)" d="M%sL%sZ"/>' % (gid, 'L'.join(top), 'L'.join(bot)))
+        out.append('</svg>\n')
+        os.makedirs(os.path.join(cards, 'assets', 'ribbons'), exist_ok=True)
+        with open(os.path.join(cards, 'assets', 'ribbons', company + '.svg'), 'w') as fh:
+            fh.write(''.join(out))
     for f in ('gsap.min.js', 'ScrollTrigger.min.js', 'lenis.min.js'):
         copy(os.path.join(ROOT, 'vendor', f), os.path.join(plugin, 'assets', 'vendor', f))
     # the logos go inline into every page, at the full precision of the designer's files (only the white space
