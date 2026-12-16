@@ -84,9 +84,28 @@ add_action( 'template_redirect', function () {
 	exit;
 }, 1 );
 
+/** The company's colour, darkened only as much as white text on it needs to read well (contrast 4.5:1). */
+function imagient_cards_ink( $hex ) {
+	$rgb = array_map( 'hexdec', str_split( ltrim( $hex, '#' ), 2 ) );
+	$lum = function ( $c ) {
+		$l = array_map( function ( $v ) {
+			$v /= 255;
+			return $v <= 0.03928 ? $v / 12.92 : pow( ( $v + 0.055 ) / 1.055, 2.4 );
+		}, $c );
+		return 0.2126 * $l[0] + 0.7152 * $l[1] + 0.0722 * $l[2];
+	};
+	for ( $i = 0; $i < 30 && 1.05 / ( $lum( $rgb ) + 0.05 ) < 4.5; $i++ ) {
+		$rgb = array_map( function ( $v ) {
+			return $v * 0.96;
+		}, $rgb );
+	}
+	return vsprintf( '#%02x%02x%02x', array_map( 'round', $rgb ) );
+}
+
 /** The person's page: a phone-first card in the company's colour. */
 function imagient_cards_page( $p ) {
 	$c     = $p['co']['color'];
+	$d     = imagient_cards_ink( $c );
 	$font  = function ( $w ) {
 		return esc_url( get_theme_file_uri( 'assets/fonts/area-' . $w . '.woff2' ) );
 	};
@@ -97,7 +116,7 @@ function imagient_cards_page( $p ) {
 	// the company's ribbon, as on the site (assets/ribbons, made by the build from the site's shapes)
 	$rib   = IMAGIENT_CARDS_DIR . 'assets/ribbons/' . $p['company'] . '.svg';
 	$rib   = is_readable( $rib ) ? file_get_contents( $rib ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
-	$rib   = preg_replace( '/<svg\b/', '<svg class="band" aria-hidden="true"', $rib, 1 );
+	$rib   = preg_replace( '/<svg\b/', '<svg aria-hidden="true"', $rib, 1 );
 	$ic    = array(
 		'call' => 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',
 		'mail' => 'M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z',
@@ -126,7 +145,7 @@ function imagient_cards_page( $p ) {
 <style>
 @font-face{font-family:Area;src:url(<?php echo $font( 'regular' ); // phpcs:ignore ?>) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Area;src:url(<?php echo $font( 'semibold' ); // phpcs:ignore ?>) format('woff2');font-weight:600;font-display:swap}
-:root{--c:<?php echo esc_attr( $c ); ?>;--b:#135eac}
+:root{--c:<?php echo esc_attr( $c ); ?>;--d:<?php echo esc_attr( $d ); ?>;--t:<?php echo esc_attr( $c ); ?>1a}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Area,system-ui,sans-serif;background:#f3f6f9;color:#0f1b2a;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -135,10 +154,11 @@ a{color:inherit;text-decoration:none}
 .top .lg{width:54px;height:auto;display:block}.lk{display:inline-block}
 .wrap{position:relative;max-width:480px;margin:0 auto;padding-bottom:28px}
 .top .lg-group path[fill="#005DAC"]{fill:#fff}.top .lg-group path[fill="white"]{fill:var(--c)}.top .lg-group path:not([fill]),.top .lg-group path[fill="black"]{fill:#fff}
-.band{position:absolute;left:0;bottom:84px;width:100%;height:clamp(84px,24vw,170px)}
+.band{position:absolute;left:0;bottom:84px;width:100%;height:clamp(84px,24vw,170px)}.band svg{display:block;width:100%;height:100%}
 /* the ribbon comes in from the left, with a soft front, as on the site's home page; then the logo, the card, the
    list. Only once the page is on screen (html.go, set by the script at the end): opened from the iPhone's code
-   scanner, the page loads in a sheet that is still sliding up */
+   scanner, the page loads in a sheet that is still sliding up. The mask is on a div around the SVG: Safari does
+   not always animate one on an <svg> itself */
 @media (prefers-reduced-motion:no-preference){
 .js .band{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 60%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
 .js .top .lg,.js .card,.js .list,.js .ft{opacity:0}
@@ -150,21 +170,21 @@ a{color:inherit;text-decoration:none}
 @keyframes igc-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .card{position:relative;margin:-70px 16px 0;background:#fff;border-radius:18px;padding:24px 22px 22px;box-shadow:0 10px 30px rgba(15,40,70,.12);z-index:3}
 h1{font-weight:400;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spacing:-.3px;overflow-wrap:anywhere}
-.tt{color:#56657a;font-size:16px;margin-top:6px}.co{color:var(--c);font-size:15px;font-weight:600;margin-top:4px}
-.save{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:20px;background:var(--b);color:#fff;border-radius:12px;height:54px;font-size:18px;font-weight:600}
+.tt{color:#56657a;font-size:16px;margin-top:6px}.co{color:var(--d);font-size:15px;font-weight:600;margin-top:4px}
+.save{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:20px;background:var(--d);color:#fff;border-radius:12px;height:54px;font-size:18px;font-weight:600}
 .save:active{opacity:.85}
 .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.row a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;border-radius:12px;background:#eef3f9;color:var(--b);font-size:12px}
+.row a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;border-radius:12px;background:var(--t);color:var(--d);font-size:12px}
 .list{margin:16px 16px 0;background:#fff;border-radius:18px;padding:6px 18px}
 .list a{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #e8edf3;font-size:15px;color:#22324a;word-break:break-word}
 .list a:last-child{border:0}.list svg{color:var(--c);flex:none}
-.ft{padding:26px 28px 6px;color:var(--b)}.ft b{display:block;font-weight:400;font-size:24px}.ft a{font-size:14px;color:#56657a}
+.ft{padding:26px 28px 6px;color:var(--d)}.ft b{display:block;font-weight:400;font-size:24px}.ft a{font-size:14px;color:#56657a}
 </style>
 </head>
 <body>
 <div class="top">
 	<div class="in"><a class="lk" href="<?php echo esc_url( $home ); ?>" aria-label="<?php echo esc_attr( $p['co']['name'] ); ?>"><?php echo imagient_cards_logo( $p['co']['logo'], 'lg' . ( 'group' === $p['company'] ? ' lg-group' : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- our own logo file ?></a></div>
-	<?php echo $rib; // phpcs:ignore WordPress.Security.EscapeOutput -- our own file ?>
+	<div class="band"><?php echo $rib; // phpcs:ignore WordPress.Security.EscapeOutput -- our own file ?></div>
 </div>
 <div class="wrap">
 	<div class="card">
@@ -203,6 +223,10 @@ h1{font-weight:400;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spaci
 		}
 	}
 	if ('complete' === document.readyState) { arm(); } else { addEventListener('load', arm); }
+	// back on the page from the browser's history: the animation once more
+	addEventListener('pageshow', function (e) {
+		if (e.persisted) { h.className = h.className.replace(/\s*\bgo\b/g, ''); done = false; setTimeout(go, 300); }
+	});
 	setTimeout(go, 3000);
 })();
 </script>
