@@ -1,12 +1,12 @@
 <?php
 /**
  * Plugin Name:       Imagient Deploy
- * Description:       Updates the Aries theme and the Imagient Blocks plugin from their GitHub repository: only the files that changed, each checked against the published list before it is written. Run it from Tools → Imagient Deploy, or by an administrator through its REST route.
- * Version:           1.3.0
+ * Description:       Theme and plugin updates from GitHub repositories.
+ * Version:           1.3.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Imagient
- * Author URI:        https://imagient.ro
+ * Author URI:        https://imagient.com
  * License:           GPL-2.0-or-later
  * Text Domain:       imagient-deploy
  *

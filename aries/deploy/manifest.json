@@ -1,5 +1,5 @@
 {
- "version": "1.44.5",
+ "version": "1.44.6",
  "packages": {
   "imagient-blocks": {
    "type": "plugin",
@@ -21,7 +21,7 @@
     "assets/vendor/ScrollTrigger.min.js": "ad33c2df9ada8a663c2147357828f980d0b7ca731ef33eb3c6e4f327c3b2cda5",
     "assets/vendor/gsap.min.js": "28033e449a31ebcc396e5be8b13b63152bf03094288fb5867034321927bce087",
     "assets/vendor/lenis.min.js": "b2958f142f832f0d5e547cdef77e6fadfce16bea60982fc8bbf50395a2439df8",
-    "imagient-blocks.php": "e91200176d648b76bddaf746c38b9e0375123d47c0dca368c1de8063ced5ce64",
+    "imagient-blocks.php": "c73d414aa746c3cdb2082406d1949a88e1c3fc2e6721ede4b5e2d5ee368e8f9e",
     "inc/animations.php": "2a1fe2e037f4a42c0029018d7f6508550af1de323a8ce449abac40ef73c25e7c",
     "inc/aries.php": "fb29c9823b5efdacb99b007c4987b39bdc256deaa781cfba60ef2bfa735417be",
     "inc/frames.php": "62264ffab731ec98ec0f63606ddce8fda379b722f2deb50e140eeffa98825ed8",
@@ -208,7 +208,7 @@
    "type": "plugin",
    "src": "aries/wordpress/imagient-deploy",
    "files": {
-    "imagient-deploy.php": "a03b850351516c7b2f15eaf553f60bca4679de3652cce8d7f2333050ca21138d"
+    "imagient-deploy.php": "257d41bc522fbc5be62b2948893f53b0f525629519306292d1904f0f9160c9dc"
    }
   },
   "imagient-cards": {
@@ -230,7 +230,7 @@
     "assets/ribbons/logistics.svg": "1a2411fba43ac813c7d10818e839d3090a9bf9d44a2c6c52c2938cb282945154",
     "assets/ribbons/shipping.svg": "12e6a1db802f7d91233ae03d6790ef2d81873b4bd7cbc756acd8052de2be86e2",
     "assets/vendor/qrcode.js": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780",
-    "imagient-cards.php": "068caa3ad2c8aa4951fdba2091d8c48cf9ab8620f72fec7a886eaf7a593fbfa0",
+    "imagient-cards.php": "9e9b81ab9b2705c5f3ee4c9eac9d96a60317c63f8c206ea502bc2df2807836ee",
     "inc/admin.php": "3cd0e1c1ea6adfcf7fdf00b2d6fb39ff76ca7a1bf585438354e46659bfb2c094",
     "inc/front.php": "485c62998c1f412d12a5028857ff9bbfe3f28c8ef8ca875918ce3eb56802be2c",
     "inc/print.php": "cb2717b56fd79b5928cc78d93335f5a6daa005ba180d4c26f557d0478aab5e9b"

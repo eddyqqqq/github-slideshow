@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Imagient Blocks
- * Plugin URI:        https://imagient.ro
- * Description:       Native Gutenberg blocks by Imagient: responsive layout (Section, Flex, Grid, Box), scroll animations for every block, and the Aries scenes (hero, company scene, figures, service cards, ribbons).
- * Version:           1.44.5
+ * Plugin URI:        https://imagient.com
+ * Description:       Custom Gutenberg blocks for advanced layouts, animations and interactive content.
+ * Version:           1.44.6
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Imagient
- * Author URI:        https://imagient.ro
+ * Author URI:        https://imagient.com
  * License:           GPL-2.0-or-later
  * Text Domain:       imagient-blocks
  */
