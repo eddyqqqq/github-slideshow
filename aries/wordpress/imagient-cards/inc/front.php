@@ -180,7 +180,7 @@ h1{font-weight:600;font-size:clamp(26px,7.4vw,32px);line-height:1.1;letter-spaci
 .list a:last-child{border:0}.list i{flex:none;width:11px;height:11px;background:var(--c)}
 /* the slogan as in the site's footer: the Group's blue, SemiBold */
 .ft{padding:26px 28px 6px}.ft b{display:block;color:#145fad;font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-.02em;margin-bottom:6px}.ft a{font-size:14px;color:#56657a}
-.by{display:block;margin-top:22px;text-align:right;font-size:12px;color:#8995a6}.by a{font-size:12px;color:inherit;text-decoration:underline;text-underline-offset:2px}
+.by{display:block;margin-top:22px;text-align:right;font-size:12px;color:#8995a6}.by a{font-size:12px;color:inherit;text-decoration:none}
 </style>
 </head>
 <body>

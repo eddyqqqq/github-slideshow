@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Imagient Cards
  * Description: Digital business cards with QR codes, contact sharing and print-ready layouts.
- * Version: 1.4.0
+ * Version: 1.4.1
  * Author: Imagient
  * Author URI: https://imagient.com
  * Requires at least: 6.5
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IMAGIENT_CARDS_VERSION', '1.4.0' );
+define( 'IMAGIENT_CARDS_VERSION', '1.4.1' );
 define( 'IMAGIENT_CARDS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IMAGIENT_CARDS_URL', plugin_dir_url( __FILE__ ) );
 
