@@ -230,10 +230,10 @@
     "assets/vendor/fontkit.min.js": "d8df561b9fba98e24f2e5130e40948809281bbbc55a20c412359f1a0a5eb35a6",
     "assets/vendor/pdf-lib.min.js": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
     "assets/vendor/qrcode.js": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780",
-    "imagient-cards.php": "30421910472c238d1b3cf5ec014bd7de18bc356448b4798a70b3902e6a781c14",
+    "imagient-cards.php": "bdfd342459afd53b33254f8618c9a57cdc94ad804bc8a113d17895f5f8f04bc7",
     "inc/admin.php": "de9c626a604ee7f599ab723665143bb14bbea2849c3b98a191ba04f94e45c026",
     "inc/front.php": "41200489c37d4c22fe94bbe28f9874a150756fb78c0c379438c1edb14ee85fdb",
-    "inc/print.php": "8fe94160eb122df29919b6c0411766283472e2808fa780577553a0ebd0d99875"
+    "inc/print.php": "94020dc87f2af8659e0830f887fc4576dbcac6b9894cf4274a6c37bd478cf7de"
    }
   }
  }

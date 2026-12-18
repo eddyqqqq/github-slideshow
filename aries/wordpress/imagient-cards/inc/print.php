@@ -86,7 +86,12 @@ iframe{flex:1;width:100%;border:0;background:#525659}
 	try {
 		window.igcCardPdf(d).then(function (bytes) {
 			var url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-			document.getElementById('pv').src = url;
+			// shown here only where the browser has a PDF viewer; elsewhere the frame would download a second copy
+			if (false !== navigator.pdfViewerEnabled) {
+				document.getElementById('pv').src = url;
+			} else {
+				document.getElementById('pv').style.display = 'none';
+			}
 			dl.href = url;
 			dl.removeAttribute('aria-disabled');
 			st.textContent = '';
