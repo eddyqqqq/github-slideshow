@@ -57,12 +57,12 @@ function imagient_cards_box_print( $post ) {
 	};
 	echo '<p><a href="' . esc_url( $p['url'] ) . '" target="_blank" rel="noopener"><strong>' . esc_html( preg_replace( '#^https?://#', '', $p['url'] ) ) . '</strong></a>' . ( '1' !== $p['active'] ? ' <em>(off)</em>' : '' ) . '</p>';
 	echo '<div id="igc-qr" data-qr="' . esc_attr( $p['qr'] ) . '" data-color="#135eac" data-name="' . esc_attr( sanitize_title( $p['name'] ) ) . '" style="width:150px;margin:8px 0 12px"></div>';
-	echo '<p><strong>Card for the print shop</strong> (PDF, 3 mm bleed)</p>';
+	echo '<p><strong>Card for the print shop</strong> (PDF, 5 mm bleed)</p>';
 	echo '<p><a class="button button-primary" href="' . esc_url( $print() . '&download=1' ) . '" target="_blank">Download PDF</a></p>';
 	echo '<p><a href="' . esc_url( $print() ) . '" target="_blank">See the card</a></p>';
 	echo '<p><button type="button" class="button" data-igc-download="svg">Download QR (SVG)</button> <button type="button" class="button" data-igc-download="png">PNG</button></p>';
 	echo '<p><a href="' . esc_url( $p['vcf'] ) . '">Contact file (.vcf)</a></p>';
-	echo '<p class="description">The PDF goes to the print shop as it is: vector, CMYK, the fonts embedded; front and back, 96 × 61 mm pages (the 90 × 55 mm card with 3 mm bleed on each side).</p>';
+	echo '<p class="description">The PDF goes to the print shop as it is: vector, CMYK, the fonts embedded; front and back, 100 × 65 mm pages (the 90 × 55 mm card with 5 mm bleed on each side, as in the Illustrator file).</p>';
 }
 
 add_action( 'save_post_ig_card', function ( $post_id, $post ) {

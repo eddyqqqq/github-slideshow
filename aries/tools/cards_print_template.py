@@ -4,8 +4,9 @@ Illustrator files (saved with "Create PDF Compatible File"):
 
     python3 tools/cards_print_template.py Aries_CV_Final_Text_Vector.ai Aries_CV_Final_Text_Editabil.ai
 
-Both files have 8 artboards of 90 x 55 mm: the backs (Group, Shipping Agency, Interlink, Logistics), then the fronts
-in the same order. cards.pdf keeps, in that order:
+Both files have 8 artboards of 90 x 55 mm with the designer's bleed around them (the PDF pages are the artboard and its
+bleed, the TrimBox the artboard): the backs (Group, Shipping Agency, Interlink, Logistics), then the fronts in the
+same order. cards.pdf keeps, in that order, with their boxes:
   pages 1-4  the backs, from the file with the text as outlines (no fonts needed);
   pages 5-8  the logo of each front, from the file with live text: its sample person (name, title, phone, emails,
              address and the squares before them) is taken out, so no one's details are kept. The plugin writes
@@ -50,7 +51,7 @@ for i in range(4, 8):
     # (everything else stays as it is, so the logo keeps its colours and clipping)
     body, n_text = re.subn(rb'(?m)^.*\bT[jJ]\s*$', b'', body)
     body = re.sub(rb'(?m)^\s*/T1_\d+ [-0-9.]+ Tf\s*$', b'', body)
-    body, n_sq = re.subn(rb'28\.273 [-0-9.]+ -5\.155 6\.163 re\s+f\b', b'', body)
+    body, n_sq = re.subn(rb'[-0-9.]+ [-0-9.]+ -5\.155 6\.163 re\s+f\b', b'', body)
     assert n_text >= 6 and n_sq == 4, 'front %d: %d text lines, %d squares' % (i + 1, n_text, n_sq)
     assert not re.search(rb"\bT[jJ'\"]\s", body), 'front %d: text left' % (i + 1)
     p['/Resources'].pop('/Font', None)

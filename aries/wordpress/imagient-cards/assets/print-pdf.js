@@ -1,18 +1,20 @@
 /**
  * Imagient Cards: the card for the print shop, made in the browser as a vector PDF in CMYK, as in the designer's
  * Illustrator file.
- *  - 90 × 55 mm trim with 3 mm bleed on each side: 96 × 61 mm pages, TrimBox and BleedBox set.
+ *  - The pages, the trim and the bleed are the Illustrator file's: 90 × 55 mm cards with 5 mm bleed on each side,
+ *    100 × 65 mm pages, TrimBox and BleedBox set.
  *  - Page 1, the front: the company's logo from the artwork (assets/print/cards.pdf); the person's name, title and
  *    lines in Area (the site's own fonts, embedded, with the font's kerning and ligatures); the squares before the
  *    lines and the QR code, as wide as the logo. All of it vector.
- *  - Page 2, the back: the company's back from the artwork, as it is, its edges carried 3 mm out for the bleed.
+ *  - Page 2, the back: the company's back from the artwork, as it is, bleed included.
  * Measures are in points, taken from the Illustrator file (origin: the bottom left corner of the trim).
  * Uses pdf-lib (the PDF) and fontkit (reads the fonts, lays the text out), in assets/vendor, MIT.
  */
 (function () {
 	'use strict';
 
-	var P = window.PDFLib, BL = 3 * 72 / 25.4, TW = 255.118, TH = 155.906;
+	// the page and the trim, in points; set from the artwork's pages (BL: the bleed, on each side)
+	var P = window.PDFLib, BL = 0, PW = 0, PH = 0;
 	var BLUE = [0.94, 0.68, 0, 0], BLACK = [0, 0, 0, 1];
 	var L = {
 		name: { x: 23.0459, y: 100.9248, size: 13 },
@@ -165,43 +167,14 @@
 		return out;
 	}
 
-	// a page of the artwork at the trim. With bleed, its edges are carried out over the 3 mm: a strip of 0.05 pt just
-	// inside each edge of the artwork is stretched over that side and corner. The bands go first, a little under the
-	// trim (so no hairline shows where they meet it), then the artwork itself over the trim, untouched
-	function art(page, key, bleed) {
-		var e = 0.05, i = 0.02, s = BL / e, ov = 0.5;
-		// per axis: [start, length, scale, offset] of the band before the trim, the trim, and the band after it
-		function axis(t, band) {
-			return [[0, BL + ov, s, -s * i], band ? [BL - ov, t + 2 * ov, 1, BL] : [BL, t, 1, BL], [BL + t - ov, BL + ov, s, BL + t - s * (t - i - e)]];
-		}
-		var parts = [];
-		if (bleed) {
-			axis(TW, true).forEach(function (x, xi) {
-				axis(TH, true).forEach(function (y, yi) {
-					if (1 !== xi || 1 !== yi) {
-						parts.push([x, y]);
-					}
-				});
-			});
-		}
-		parts.push([axis(TW)[1], axis(TH)[1]]);
-		parts.forEach(function (p) {
-			var x = p[0], y = p[1];
-			page.pushOperators(
-				P.pushGraphicsState(),
-				P.rectangle(x[0], y[0], x[1], y[1]),
-				P.clip(),
-				P.endPath(),
-				P.concatTransformationMatrix(x[2], 0, 0, y[2], x[3], y[3]),
-				P.drawObject(key),
-				P.popGraphicsState()
-			);
-		});
+	// a page of the artwork, as it is: the whole page, bleed included
+	function art(page, key) {
+		page.pushOperators(P.pushGraphicsState(), P.drawObject(key), P.popGraphicsState());
 	}
 
-	function boxes(page) {
-		page.setBleedBox(0, 0, TW + 2 * BL, TH + 2 * BL);
-		page.setTrimBox(BL, BL, TW, TH);
+	function boxes(page, trim) {
+		page.setBleedBox(0, 0, PW, PH);
+		page.setTrimBox(trim.x, trim.y, trim.width, trim.height);
 	}
 
 	async function make(d) {
@@ -211,14 +184,21 @@
 		var got = await Promise.all([bytes(d.art, 'card artwork'), bytes(d.fonts.regular, 'Area font'), bytes(d.fonts.bold, 'Area Bold font')]);
 		var doc = await P.PDFDocument.create();
 		var tpl = await P.PDFDocument.load(got[0]);
-		var art2 = await doc.embedPages([tpl.getPage(4 + d.art_page), tpl.getPage(d.art_page)]);
+		var src = [tpl.getPage(4 + d.art_page), tpl.getPage(d.art_page)], art2 = await doc.embedPages(src);
+		var media = src[0].getMediaBox(), trim = src[0].getTrimBox();
+		PW = media.width;
+		PH = media.height;
+		BL = trim.x - media.x;
+		if (Math.abs(trim.width - 255.118) > 0.5 || Math.abs(trim.height - 155.906) > 0.5) {
+			throw new Error('the card artwork is not 90 × 55 mm');
+		}
 		var reg = new Font(doc, got[1]), bold = new Font(doc, got[2]);
-		var size = [TW + 2 * BL, TH + 2 * BL];
+		var size = [PW, PH];
 
 		// the front
 		var f = doc.addPage(size);
-		boxes(f);
-		art(f, f.node.newXObject('Art', art2[0].ref), false);
+		boxes(f, trim);
+		art(f, f.node.newXObject('Art', art2[0].ref));
 		var kr = f.node.newFontDictionary('Area', reg.ref), kb = f.node.newFontDictionary('AreaBold', bold.ref);
 		text(f, bold, kb, d.name, L.name.x, L.name.y, L.name.size, BLACK, L.right - L.name.x);
 		if (d.title) {
@@ -237,8 +217,8 @@
 
 		// the back
 		var b = doc.addPage(size);
-		boxes(b);
-		art(b, b.node.newXObject('Art', art2[1].ref), true);
+		boxes(b, trim);
+		art(b, b.node.newXObject('Art', art2[1].ref));
 
 		doc.setTitle(d.file);
 		doc.setAuthor(d.company);

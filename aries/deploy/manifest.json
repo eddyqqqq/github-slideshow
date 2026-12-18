@@ -220,8 +220,8 @@
     "assets/logos/aries-interlink.svg": "296254ad34c6cfd0220dc956ae4ed4078212421c0d0a91d90b4317650001d17c",
     "assets/logos/aries-logistics.svg": "0b552c95449c8fd30b9ac02d93faac5d3adbe59634afdf1f880096b78769d265",
     "assets/logos/aries-shipping-agency.svg": "429de2d80e6c606add5008d665bbf32b11cd6f6e1e1e73e4d3a0ab2eea5e20bb",
-    "assets/print-pdf.js": "3778e7ef0bfb2f5b3062b2183059c62d5d2ab9f37b9bfe9ada962f47ec583c2c",
-    "assets/print/cards.pdf": "69ae8add6e8e977708615631769a7169e658514f1a37ce9886c44c3c281e9670",
+    "assets/print-pdf.js": "87a91990a96dc819bf71137af015db05f471c10620d1d6be3c125c039826982d",
+    "assets/print/cards.pdf": "de88a0bda9492848472dd6a7505168db8e3e4bac9b960d24f78182e3566f1378",
     "assets/ribbons/group.svg": "2228764d14b72caf06e61caa8794f594853790ce1cfad6fd27e8770be03ad37d",
     "assets/ribbons/interlink.svg": "96d54907ad32122d6a92b9fb534e010d0ee93b212006371b3234703a58d20044",
     "assets/ribbons/logistics.svg": "1a2411fba43ac813c7d10818e839d3090a9bf9d44a2c6c52c2938cb282945154",
@@ -230,10 +230,10 @@
     "assets/vendor/fontkit.min.js": "d8df561b9fba98e24f2e5130e40948809281bbbc55a20c412359f1a0a5eb35a6",
     "assets/vendor/pdf-lib.min.js": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
     "assets/vendor/qrcode.js": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780",
-    "imagient-cards.php": "c9bb31f0b9772da94b849e5e857f771d7bcc7d98691f2f45e0c69dcc69d70adf",
-    "inc/admin.php": "836d4697a4d20dfb62250078f0dc3e0e47c1f17062d089995b9836d9f1576490",
+    "imagient-cards.php": "30421910472c238d1b3cf5ec014bd7de18bc356448b4798a70b3902e6a781c14",
+    "inc/admin.php": "de9c626a604ee7f599ab723665143bb14bbea2849c3b98a191ba04f94e45c026",
     "inc/front.php": "41200489c37d4c22fe94bbe28f9874a150756fb78c0c379438c1edb14ee85fdb",
-    "inc/print.php": "50dd9d71b48f26ba838cdea0b9766e9d54cd3f9fba9b6cabecc8123b8b70dfbf"
+    "inc/print.php": "8fe94160eb122df29919b6c0411766283472e2808fa780577553a0ebd0d99875"
    }
   }
  }

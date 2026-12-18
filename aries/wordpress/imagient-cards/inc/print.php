@@ -68,7 +68,7 @@ iframe{flex:1;width:100%;border:0;background:#525659}
 <div class="bar"><strong><?php echo esc_html( $p['name'] ); ?></strong>
 	<a class="btn" id="dl" href="#" aria-disabled="true" download="<?php echo esc_attr( $file ); ?>.pdf">Download PDF for the print shop</a>
 	<span id="st">Making the PDF…</span>
-	<small>Ready to send to the print shop as it is: vector, CMYK, the fonts embedded; two pages, front and back, of 96 × 61 mm (the 90 × 55 mm card with 3 mm bleed on each side, trim box set).</small></div>
+	<small>Ready to send to the print shop as it is: vector, CMYK, the fonts embedded; two pages, front and back, of 100 × 65 mm (the 90 × 55 mm card with 5 mm bleed on each side, as in the Illustrator file; trim box set).</small></div>
 <iframe id="pv" title="The card, as a PDF"></iframe>
 <script type="application/json" id="igc-card"><?php echo wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?></script>
 <script src="<?php echo $v( 'assets/vendor/qrcode.js' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above ?>"></script>
