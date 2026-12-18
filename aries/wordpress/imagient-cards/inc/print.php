@@ -1,6 +1,8 @@
 <?php
 /**
- * The print page: the person's card, front and back, at 90 × 55 mm, for the browser's "Save as PDF".
+ * The print page: the person's card for the print shop, as a PDF made in the browser (assets/print-pdf.js) from the
+ * designer's artwork (assets/print/cards.pdf, made from the Illustrator file by tools/cards_print_template.py). The page
+ * shows the PDF and downloads it.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -20,72 +22,78 @@ add_action( 'admin_post_igc_print', function () {
 } );
 
 function imagient_cards_print_page( $p, $download = false ) {
-	$font  = function ( $w ) {
-		return esc_url( get_theme_file_uri( 'assets/fonts/area-' . $w . '.woff2' ) );
+	$v     = function ( $f ) {
+		return esc_url( IMAGIENT_CARDS_URL . $f . '?v=' . IMAGIENT_CARDS_VERSION . '.' . filemtime( IMAGIENT_CARDS_DIR . $f ) );
 	};
-	// the card's design is measured in pixels at 300 dpi (1063 × 650 for 90 × 55 mm), written here in mm; the QR sits
-	// right, as wide as the logo above it (about 9 mm), its bottom level with the address line
-	$q     = 107;
-	$u     = function ( $px ) {
-		return round( $px * 90 / 1063, 3 ) . 'mm'; // phpcs:ignore -- a number
-	};
-	$qx    = 967 - $q;
-	$qy    = 560 - $q;
-	$lines = array_filter( array( $p['phone'], $p['phone2'], $p['email'], $p['email2'], $p['address'] ) );
-	$back  = IMAGIENT_CARDS_URL . 'assets/backs/' . $p['co']['back'];
-	$file  = sanitize_title( $p['name'] ) . '-card';
+	$lines = array();
+	foreach ( array( 'phone' => 'phone', 'phone2' => 'phone', 'email' => 'email', 'email2' => 'email', 'address' => 'address' ) as $k => $type ) {
+		if ( $p[ $k ] ) {
+			$lines[] = array( 'type' => $type, 'text' => $p[ $k ] );
+		}
+	}
+	$file = sanitize_title( $p['name'] ) . '-card-print';
+	$data = array(
+		'name'     => $p['name'],
+		'title'    => $p['title'],
+		'lines'    => $lines,
+		'qr'       => $p['qr'],
+		'company'  => $p['co']['name'],
+		// the artwork's pages: the backs, then the fronts' logos, in this order
+		'art_page' => (int) array_search( $p['company'], array( 'group', 'shipping', 'interlink', 'logistics' ), true ),
+		'art'      => $v( 'assets/print/cards.pdf' ),
+		'fonts'    => array(
+			'regular' => esc_url( get_theme_file_uri( 'assets/fonts/area-regular.woff2' ) ),
+			'bold'    => esc_url( get_theme_file_uri( 'assets/fonts/area-bold.woff2' ) ),
+		),
+		'file'     => $file,
+		'download' => (bool) $download,
+	);
 	?><!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?php echo esc_html( $file ); ?></title>
 <style>
-@font-face{font-family:Area;src:url(<?php echo $font( 'regular' ); // phpcs:ignore ?>) format('woff2');font-weight:400}
-@page{size:90mm 55mm;margin:0}
 *{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{font-family:Area,sans-serif;color:#111;background:#e9edf2}
-.bar{font:14px/1.5 system-ui,sans-serif;background:#fff;padding:14px 20px;border-bottom:1px solid #d7dde5;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.bar button{font:inherit;background:#135eac;color:#fff;border:1px solid #135eac;border-radius:6px;padding:8px 16px;cursor:pointer}.bar button.alt{background:#fff;color:#135eac}.bar button:disabled{opacity:.6;cursor:wait}.bar small{color:#56657a;flex-basis:100%}
-.pages{display:flex;flex-wrap:wrap;gap:24px;padding:24px}
-.pg{position:relative;width:90mm;height:55mm;overflow:hidden;background:#fff;break-inside:avoid}
-.logo{position:absolute;left:<?php echo $u( 860 ); ?>;top:<?php echo $u( 96 ); ?>}.logo svg{display:block;width:<?php echo $u( 107 ); ?>;height:auto}.logo .s{fill:#005DAC}.logo .t{fill:#000}
-.who{position:absolute;left:<?php echo $u( 97 ); ?>;top:<?php echo $u( 176 ); ?>;width:<?php echo $u( 740 ); ?>}
-.nm{font-size:<?php echo $u( 55 ); ?>;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}.tt{font-size:<?php echo $u( 29 ); ?>;margin-top:<?php echo $u( 12 ); ?>}
-.ct{position:absolute;left:<?php echo $u( 97 ); ?>;bottom:<?php echo $u( 84 ); ?>;width:<?php echo $u( $qx - 97 - 24 ); ?>;list-style:none;font-size:<?php echo $u( 29 ); ?>;line-height:<?php echo $u( 50 ); ?>}
-.ct li{white-space:nowrap}.ct i{display:inline-block;width:<?php echo $u( 22 ); ?>;height:<?php echo $u( 22 ); ?>;background:#135eac;margin:0 <?php echo $u( 12 ); ?> -.1mm 0}
-.qr{position:absolute;left:<?php echo $u( $qx ); ?>;top:<?php echo $u( $qy ); ?>;width:<?php echo $u( $q ); ?>;height:<?php echo $u( $q ); ?>}.qr svg{display:block;width:100%;height:100%}
-@media screen{.pg{zoom:2;box-shadow:0 2px 8px rgba(0,0,0,.15)}}
-.back{background:url(<?php echo esc_url( $back ); ?>) center/cover no-repeat}
-@media print{body{background:none}.bar{display:none}.pages{display:block;padding:0}.pg{break-after:page}}
+html,body{height:100%}
+body{display:flex;flex-direction:column;font:14px/1.5 system-ui,sans-serif;color:#1d2327;background:#e9edf2}
+.bar{background:#fff;padding:14px 20px;border-bottom:1px solid #d7dde5;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar a.btn{background:#135eac;color:#fff;border-radius:6px;padding:8px 16px;text-decoration:none}.bar a.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.bar small{color:#56657a;flex-basis:100%}#st.err{color:#b32d2e}
+iframe{flex:1;width:100%;border:0;background:#525659}
 </style>
 </head>
-<body data-back="<?php echo esc_url( $back ); ?>">
-<div class="bar"><strong><?php echo esc_html( $p['name'] ); ?></strong> · 90 × 55 mm, front and back
-	<button type="button" onclick="igcPrintPdf(this)">Download PDF for the print shop</button>
-	<button type="button" class="alt" onclick="print()">Print here</button>
-	<small>The PDF is ready to send: 96 × 61 mm pages (the 90 × 55 mm card with 3 mm bleed on each side, trim box set), front and back. "Print here" is for an office printer, at 90 × 55 mm.</small></div>
-<div class="pages">
-	<div class="pg">
-		<div class="logo"><?php echo imagient_cards_logo( $p['co']['logo'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- our own logo file ?></div>
-		<div class="who"><div class="nm" id="nm"><?php echo esc_html( $p['name'] ); ?></div><?php if ( $p['title'] ) : ?><div class="tt"><?php echo esc_html( $p['title'] ); ?></div><?php endif; ?></div>
-		<ul class="ct" id="ct"><?php foreach ( $lines as $l ) : ?><li><i></i><?php echo esc_html( $l ); ?></li><?php endforeach; ?></ul>
-		<div class="qr" id="igc-qr" data-qr="<?php echo esc_attr( $p['qr'] ); ?>" data-color="#135eac"></div>
-	</div>
-	<div class="pg back"></div>
-</div>
-<script src="<?php echo esc_url( IMAGIENT_CARDS_URL . 'assets/vendor/qrcode.js' ); ?>"></script>
-<script src="<?php echo esc_url( IMAGIENT_CARDS_URL . 'assets/cards.js?v=' . IMAGIENT_CARDS_VERSION . '.' . filemtime( IMAGIENT_CARDS_DIR . 'assets/cards.js' ) ); ?>"></script>
-<script src="<?php echo esc_url( IMAGIENT_CARDS_URL . 'assets/print-pdf.js?v=' . IMAGIENT_CARDS_VERSION . '.' . filemtime( IMAGIENT_CARDS_DIR . 'assets/print-pdf.js' ) ); ?>"></script>
+<body>
+<div class="bar"><strong><?php echo esc_html( $p['name'] ); ?></strong>
+	<a class="btn" id="dl" href="#" aria-disabled="true" download="<?php echo esc_attr( $file ); ?>.pdf">Download PDF for the print shop</a>
+	<span id="st">Making the PDF…</span>
+	<small>Ready to send to the print shop as it is: vector, CMYK, the fonts embedded; two pages, front and back, of 96 × 61 mm (the 90 × 55 mm card with 3 mm bleed on each side, trim box set).</small></div>
+<iframe id="pv" title="The card, as a PDF"></iframe>
+<script type="application/json" id="igc-card"><?php echo wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?></script>
+<script src="<?php echo $v( 'assets/vendor/qrcode.js' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above ?>"></script>
+<script src="<?php echo $v( 'assets/vendor/pdf-lib.min.js' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"></script>
+<script src="<?php echo $v( 'assets/vendor/fontkit.min.js' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"></script>
+<script src="<?php echo $v( 'assets/print-pdf.js' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"></script>
 <script>
-// a long name or line is made smaller to fit, never cut
-document.fonts.ready.then(function () {
-	function fit(el, max) { var s = parseFloat(getComputedStyle(el).fontSize); while (el.scrollWidth > max && s > 4) { s -= 0.25; el.style.fontSize = s + 'px'; } }
-	var nm = document.getElementById('nm'); fit(nm, nm.parentNode.clientWidth);
-	var ct = document.getElementById('ct'), max = ct.clientWidth;
-	ct.querySelectorAll('li').forEach(function (li) { fit(li, max); });
-	<?php if ( $download ) : ?>igcPrintPdf(document.querySelector('.bar button'));<?php endif; ?>
-});
+(function () {
+	var d = JSON.parse(document.getElementById('igc-card').textContent), st = document.getElementById('st'), dl = document.getElementById('dl');
+	function no(e) {
+		st.className = 'err';
+		st.textContent = 'The PDF could not be made: ' + (e && e.message ? e.message : String(e)) + '. Reload the page to try again.';
+		if (window.console) { console.error(e); }
+	}
+	try {
+		window.igcCardPdf(d).then(function (bytes) {
+			var url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+			document.getElementById('pv').src = url;
+			dl.href = url;
+			dl.removeAttribute('aria-disabled');
+			st.textContent = '';
+			if (d.download) { dl.click(); }
+		}, no);
+	} catch (e) { no(e); }
+})();
 </script>
 </body>
 </html>

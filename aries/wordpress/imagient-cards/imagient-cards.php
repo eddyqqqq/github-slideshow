@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Imagient Cards
  * Description: Digital business cards with QR codes, contact sharing and print-ready layouts.
- * Version: 1.3.3
+ * Version: 1.4.0
  * Author: Imagient
  * Author URI: https://imagient.com
  * Requires at least: 6.5
@@ -13,17 +13,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IMAGIENT_CARDS_VERSION', '1.3.3' );
+define( 'IMAGIENT_CARDS_VERSION', '1.4.0' );
 define( 'IMAGIENT_CARDS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IMAGIENT_CARDS_URL', plugin_dir_url( __FILE__ ) );
 
-/** The four companies: name, colour of the page, logo file, back of the printed card, their page on the site (the logo's link). */
+/** The four companies: name, colour of the page, logo file (the page), their page on the site (the logo's link). The printed card's artwork, front and back, is in assets/print/cards.pdf, in this order. */
 function imagient_cards_companies() {
 	return array(
-		'group'     => array( 'name' => 'Aries Group', 'color' => '#135eac', 'logo' => 'aries-group.svg', 'back' => 'back-group.png', 'page' => '' ),
-		'shipping'  => array( 'name' => 'Aries Shipping Agency', 'color' => '#3289a8', 'logo' => 'aries-shipping-agency.svg', 'back' => 'back-shipping.png', 'page' => 'aries-shipping-agency' ),
-		'interlink' => array( 'name' => 'Aries Interlink', 'color' => '#26a8da', 'logo' => 'aries-interlink.svg', 'back' => 'back-interlink.png', 'page' => 'aries-interlink' ),
-		'logistics' => array( 'name' => 'Aries Logistics', 'color' => '#40989c', 'logo' => 'aries-logistics.svg', 'back' => 'back-logistics.png', 'page' => 'aries-logistics' ),
+		'group'     => array( 'name' => 'Aries Group', 'color' => '#135eac', 'logo' => 'aries-group.svg', 'page' => '' ),
+		'shipping'  => array( 'name' => 'Aries Shipping Agency', 'color' => '#3289a8', 'logo' => 'aries-shipping-agency.svg', 'page' => 'aries-shipping-agency' ),
+		'interlink' => array( 'name' => 'Aries Interlink', 'color' => '#26a8da', 'logo' => 'aries-interlink.svg', 'page' => 'aries-interlink' ),
+		'logistics' => array( 'name' => 'Aries Logistics', 'color' => '#40989c', 'logo' => 'aries-logistics.svg', 'page' => 'aries-logistics' ),
 	);
 }
 

@@ -62,7 +62,7 @@ function imagient_cards_box_print( $post ) {
 	echo '<p><a href="' . esc_url( $print() ) . '" target="_blank">See the card</a></p>';
 	echo '<p><button type="button" class="button" data-igc-download="svg">Download QR (SVG)</button> <button type="button" class="button" data-igc-download="png">PNG</button></p>';
 	echo '<p><a href="' . esc_url( $p['vcf'] ) . '">Contact file (.vcf)</a></p>';
-	echo '<p class="description">The PDF has two pages, front and back, of 96 × 61 mm: the 90 × 55 mm card with 3 mm bleed on each side. It goes to the print shop as it is.</p>';
+	echo '<p class="description">The PDF goes to the print shop as it is: vector, CMYK, the fonts embedded; front and back, 96 × 61 mm pages (the 90 × 55 mm card with 3 mm bleed on each side).</p>';
 }
 
 add_action( 'save_post_ig_card', function ( $post_id, $post ) {
